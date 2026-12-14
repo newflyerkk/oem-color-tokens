@@ -31,8 +31,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `primary_1` | • 主键盘「发送/搜索/完成/换行」蓝色确认键常态<br>• 四叶草「登陆」按钮、已开启宫格、Switch 开启态 | `#256FFF · 90%`<br>(`#E6256FFF`) | `#5790FF · 100%`<br>(`#FF5790FF`) | `#256FFF · 90%`<br>(`#E6256FFF`) | `#5790FF · 100%`<br>(`#FF5790FF`) | `#256FFF · 90%`<br>(`#E6256FFF`) | `#5790FF · 100%`<br>(`#FF5790FF`) | `#5790FF · 100%`<br>(`#FF5790FF`) |
 | `primary_3` | • 四叶草（1124 交付）：「定位+高亮提示」卡片底色 (`listCardColorHighlight`) | `#256FFF · 15%`<br>(`#26256FFF`) | `#3D7FFF · 20%`<br>(`#333D7FFF`) | `#256FFF · 15%`<br>(`#26256FFF`) | `#3D7FFF · 20%`<br>(`#333D7FFF`) | `#256FFF · 15%`<br>(`#26256FFF`) | `#3D7FFF · 20%`<br>(`#333D7FFF`) | `#3D7FFF · 20%`<br>(`#333D7FFF`) |
-| `primary_5` | • 蓝色确认键 & 「登陆」按钮按下态（覆写原 `B×0.9`） | `#256FFF · 90% + #000000 · 5%`<br>等效单一色值 `#2369F1 · 91%` (`#E72369F1`) | `#5790FF · 100% + #FFFFFF · 10%`<br>等效单一色值 `#689BFF · 100%` (`#FF689BFF`) | `#256FFF · 90% + #000000 · 5%`<br>等效单一色值 `#2369F1 · 91%` (`#E72369F1`) | `#5790FF · 100% + #FFFFFF · 10%`<br>等效单一色值 `#689BFF · 100%` (`#FF689BFF`) | `#256FFF · 90% + #000000 · 5%`<br>等效单一色值 `#2369F1 · 91%` (`#E72369F1`) | `#5790FF · 100% + #FFFFFF · 10%`<br>等效单一色值 `#689BFF · 100%` (`#FF689BFF`) | `#5790FF · 100% + #FFFFFF · 10%`<br>等效单一色值 `#689BFF · 100%` (`#FF689BFF`) |
-| `primary_invert1` | • 蓝色确认键 / 「登陆」按钮白色文字、已开启宫格白色图标 | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) |
+| `primary_invert1` | • 蓝色确认键 / 「登陆」按钮白色文字、已开启宫格白色图标、角标白色符号 | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) |
 
 ---
 
@@ -73,5 +72,7 @@
 | 原 Token | 原体系用途 | 未启用原因 |
 | :--- | :--- | :--- |
 | `primary_2` / `primary_4` | 品牌色 30% / 5% 浅色背景 | Figma 全稿无 30%/5% 透明蓝使用场景（`primary_3` 已启用） |
+| `primary_5` | 主按钮按下态 | 已与开发确认，主按钮按下态统一在 `primary_1` 上叠加 `natural_7` 实现，不再单独启用 |
 | `primary_6` | 渐变终点辅助色 | Figma 全稿无品牌双色渐变场景 |
 | `GRADIENT_1` ~ `GRADIENT_4` | 特殊按钮 / 标签 / 柔光渐变 | Figma 全稿无品牌渐变按钮或标签 |
+| `CUSTOM_BG4` | 预留通用背景槽位 | 键块底色已迁移至 `CUSTOM_INVERT1 / 2`，`BG4` 保留作为后续通用背景扩展位 |

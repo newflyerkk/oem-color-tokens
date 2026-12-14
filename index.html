@@ -745,8 +745,7 @@
       <div class="font-semibold">按压态复用规则（无需新增任何按压 Token）</div>
       <div class="text-[var(--muted-foreground)] leading-relaxed">
         • <b>默认 / 智慧皮肤按键按压</b>：普通键与功能键直接互换（普通键按压取 <code class="font-mono">CUSTOM_INVERT2</code>，功能键按压取 <code class="font-mono">CUSTOM_INVERT1</code>）。<br/>
-        • <b>液态按键 / cand 栏 / 二级页按压</b>：在常态底色上叠加 <code class="font-mono">natural_7</code>（Light 叠加 <code class="font-mono">#000000 · 5%</code>，Dark 叠加 <code class="font-mono">#FFFFFF · 10%</code>；液态 Dark 按键按压取 <code class="font-mono">#1AFAFAFA</code>）。<br/>
-        • <b>蓝色确认键按压</b>：使用 <code class="font-mono">primary_5</code>（需覆写原 <code class="font-mono">B × 0.9</code> 公式，按 Figma 实稿改为 <code class="font-mono">primary_1 + natural_7</code> 双层叠加或单层像素等效色）。
+        • <b>主按钮 / 液态按键 / cand 栏 / 二级页按压</b>：统一在常态底色（含 <code class="font-mono">primary_1</code>）上叠加 <code class="font-mono">natural_7</code>（Light 叠加 <code class="font-mono">#000000 · 5%</code>，Dark 叠加 <code class="font-mono">#FFFFFF · 10%</code>；液态 Dark 按键按压取 <code class="font-mono">#1AFAFAFA</code>），不再单独启用 <code class="font-mono">primary_5</code>。
       </div>
     </div>
 
@@ -1000,38 +999,6 @@
         ]
       },
       {
-        id: 'primary_5', name: '主按钮按下态',
-        tip: {
-          title: '与 natural_7 的关系说明（待与开发确认）',
-          lines: [
-            '视觉上等于 primary_1 叠加 natural_7（Light 叠 5% 黑 / Dark 叠 10% 白）。',
-            '• 若客户端支持统一按压叠加层：可直接用 primary_1 + natural_7，无需启用 primary_5；',
-            '• 若现有按钮仅支持单色 selector 切换：保留此 Token 并使用等效单一色值，零改造业务代码。'
-          ]
-        },
-        scenes: [
-          { text: '26 键 / 9 键 / 手写 / 表情搜索：蓝色确认键按下态', img: 'kb_26', tag: '确认键按压态', boxes: [{l:84.2,t:71.0,w:14.4,h:14.2}] },
-          { text: '四叶草设置：顶栏主按钮按下态', img: 'clover_1124', tag: '主按钮按压态', boxes: [{l:80.5,t:8.2,w:16.5,h:11.0}] }
-        ],
-        light: {
-          argb: '#E72369F1',
-          baseArgb: '#E6256FFF',
-          overlayArgb: '#0D000000',
-          formulaNote: '#256FFF·90% + #000000·5%'
-        },
-        dark: {
-          argb: '#FF689BFF',
-          baseArgb: '#FF5790FF',
-          overlayArgb: '#1AFFFFFF',
-          formulaNote: '#5790FF·100% + #FFFFFF·10%'
-        },
-        gameCols: [
-          { argb: '#FFFFF4CC', baseArgb: '#FFFFF3C6', overlayArgb: '#1AFFFFFF', formulaNote: '#FFF3C6·100% + #FFFFFF·10%' },
-          { argb: '#FFF8CC68', baseArgb: '#FFF7C657', overlayArgb: '#1AFFFFFF', formulaNote: '#F7C657·100% + #FFFFFF·10%' },
-          { argb: '#FF26F8A1', baseArgb: '#FF0EF796', overlayArgb: '#1AFFFFFF', formulaNote: '#0EF796·100% + #FFFFFF·10%' }
-        ]
-      },
-      {
         id: 'primary_invert1', name: '反色',
         tip: {
           title: '游戏键盘亮色主按钮反色提醒',
@@ -1117,17 +1084,9 @@
       },
       {
         id: 'natural_7', name: '弱底色 / 按压叠加层',
-        tip: {
-          title: '与 primary_5 的复用说明',
-          lines: [
-            '所有按压态（含蓝色确认键）在 Figma 中均通过叠加本层实现（Light 5% 黑 / Dark 10% 白）。',
-            '• 若开发侧所有按钮统一走叠加层实现，则可不再启用 primary_5；',
-            '• 若主按钮已绑死单色切换，则主按钮继续取 primary_5 等效单色，其余按压与弱按钮底色取本 Token。'
-          ]
-        },
         scenes: [
           { text: '二级页顶栏：分段器胶囊底色、圆形返回 / 搜索等按钮底色', img: 'phrase', tag: '顶栏按钮底色 5%/10%', boxes: [{l:4.5,t:9.5,w:10.5,h:11.5}, {l:85.0,t:9.5,w:10.5,h:11.5}] },
-          { text: '通用按压叠加层：候选栏、二级页底板、液态按键及确认键按压叠加', img: 'cand_press', tag: '通用按压叠加层', boxes: [{l:1.8,t:11.5,w:28.5,h:11.8}] }
+          { text: '通用按压叠加层：主按钮（primary_1）、候选栏、二级页底板及液态按键按压叠加', img: 'cand_press', tag: '通用按压叠加层', boxes: [{l:1.8,t:11.5,w:28.5,h:11.8}] }
         ],
         light: { argb: '#0D000000' }, dark: { argb: '#1AFFFFFF' }
       }
@@ -1314,6 +1273,7 @@
 
     const unusedRows = [
       { id: 'primary_2 / 4', old: '品牌色 30% / 5%（待激活按钮 / 次背景）', reason: 'Figma 全稿中无 30% / 5% 透明蓝使用场景，建议不启用（primary_3 已启用承接半透明高亮背景）' },
+      { id: 'primary_5', old: '主按钮按下态', reason: '已与开发确认，主按钮按下态统一通过在 primary_1 上叠加 natural_7（Light 5%黑 / Dark 10%白）实现，无需单独启用' },
       { id: 'primary_6', old: 'HSB 偏移辅助色（用于渐变终点）', reason: 'Figma 原稿中无品牌双色渐变场景，建议不启用' },
       { id: 'GRADIENT_1 ~ 4', old: '特殊按钮 / 标签 / 柔光双色渐变', reason: 'Figma 原稿中无品牌双色渐变按钮或标签，建议不启用' },
       { id: 'CUSTOM_BG4', old: '预留通用背景槽位', reason: '键块底色已迁移至 CUSTOM_INVERT1 / 2，BG1~3 已满足现有通用背景，BG4 保留作为后续通用背景扩展位' }
@@ -1328,10 +1288,10 @@
     ];
 
     const tabs = [
-      { id: 'primary', label: '焦点色 primary (4)' },
+      { id: 'primary', label: '焦点色 primary (3)' },
       { id: 'natural', label: '非焦点色 natural (7)' },
       { id: 'custom', label: '特定色 custom (11)' },
-      { id: 'unused', label: '未启用 / 保留 (8)' }
+      { id: 'unused', label: '未启用 / 保留 (9)' }
     ];
 
     function getFixedTopHeight() {
@@ -1481,8 +1441,7 @@
     const DEFAULT_VERIFIED = {
       primary: {
         primary_1: [0, 1, 2, 3, 4],
-        primary_3: [0, 1, 2, 3, 4],
-        primary_5: [0, 1, 2, 3, 4]
+        primary_3: [0, 1, 2, 3, 4]
       }
     };
 
@@ -2118,7 +2077,7 @@
 
     function renderAllTables() {
       sceneUid = 0;
-      renderTenColTable('primary', 'primaryBody', '1. 焦点色 primary（已启用 4 个）');
+      renderTenColTable('primary', 'primaryBody', '1. 焦点色 primary（已启用 3 个）');
       renderTenColTable('natural', 'naturalBody', '2. 非焦点色 natural（已启用 7 个）');
       renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 11 个）');
       updateVerifyProgress();
