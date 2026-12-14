@@ -19,6 +19,10 @@
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     }
+    .readonly-verify {
+      pointer-events: none !important;
+      cursor: default !important;
+    }
     .col-default-light { background: #F5F6F8; color: #18181B; }
     .col-default-dark  { background: #202022; color: #F4F4F5; }
     .col-minus1-dark   {
@@ -614,20 +618,8 @@
             placeholder="搜索代号、场景或色值..."
             class="h-8 w-48 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-xs outline-none focus:border-[var(--primary)]"
           />
-          <button onclick="openImportModal()" class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" title="从 JSON 恢复色值与已校验进度">
-            导入 JSON
-          </button>
           <button onclick="exportTokensJson()" class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" title="复制最新 10 场景 JSON 数据（含已校验状态）">
             导出 JSON
-          </button>
-          <button onclick="resetAllEdits()" class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-red-500 transition" title="恢复为初始设计稿色值">
-            重置
-          </button>
-          <button id="btnCancelEdit" onclick="cancelEditMode()" class="hidden h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
-            取消
-          </button>
-          <button id="btnEditToggle" onclick="toggleEditMode()" class="h-8 px-3.5 rounded-lg border border-transparent bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 transition shadow-sm">
-            ✎ 编辑模式
           </button>
         </div>
       </div>
@@ -2044,7 +2036,7 @@
           ${cell.note ? `<div class="text-[9.5px] opacity-75 leading-tight mt-0.5">${cell.note}</div>` : ''}
         `;
       }
-      const statusDot = `<button type="button" class="cell-verify-dot ${cell.verified ? 'is-verified' : 'is-unverified'}" title="${cell.verified ? '已校验（点击取消）' : '未校验（点击标记已校验）'}" onclick="toggleLiveVerified('${grp}','${rowId}',${colIdx},this,event)">${verifyBtnInner(Boolean(cell.verified))}</button>`;
+      const statusDot = `<span class="cell-verify-dot readonly-verify ${cell.verified ? 'is-verified' : 'is-unverified'}" title="${cell.verified ? '已校验' : '未校验'}">${verifyBtnInner(Boolean(cell.verified))}</span>`;
       return `
         ${statusDot}
         <div class="flex flex-col items-center justify-start min-h-[82px]">
@@ -2179,7 +2171,7 @@
       });
     });
 
-    liveData = loadSavedData();
+    liveData = buildDefaultData();
     renderTabs();
     renderAllTables();
     renderUnused();
