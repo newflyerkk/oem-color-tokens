@@ -1083,10 +1083,9 @@
         light: { argb: '#33000000' }, dark: { argb: '#4DFFFFFF' }
       },
       {
-        id: 'natural_7', name: '弱底色 / 按压叠加层',
+        id: 'natural_7', name: '通用按压叠加层',
         scenes: [
-          { text: '二级页顶栏：分段器容器胶囊底色', img: 'phrase', tag: '分段器底色 5%/10%', boxes: [{l:16.0,t:9.5,w:68.0,h:11.5}] },
-          { text: '通用按压叠加层：主按钮（primary_1）、候选栏、二级页底板及液态按键按压叠加', img: 'cand_press', tag: '通用按压叠加层', boxes: [{l:1.8,t:11.5,w:28.5,h:11.8}] }
+          { text: '主按钮（primary_1）、候选栏、二级页底板及液态按键按压叠加', img: 'cand_press', tag: '通用按压叠加层', boxes: [{l:1.8,t:11.5,w:28.5,h:11.8}] }
         ],
         light: { argb: '#0D000000' }, dark: { argb: '#1AFFFFFF' }
       }
@@ -1160,6 +1159,25 @@
           { argb: '#FFFFFFFF', note: '' }, { argb: '#FF555555', note: '' },
           { argb: '#FFFFFFFF' }, { argb: '#FF555555' },
           { argb: '#FF555555', note: '' }
+        ]
+      },
+      {
+        id: 'CUSTOM_BG6', name: '通用背景 6：二级页顶栏分段器容器底色',
+        tip: {
+          title: '新增 Token 提示（待与开发确认）',
+          lines: [
+            '原 COLOR_TOKENS.md 仅有 CUSTOM_BG1 ~ BG4，本项独立拆出便于与按压叠加层解耦。',
+            '• 需与开发确认新增 CUSTOM_BG6 枚举项。'
+          ]
+        },
+        scenes: [
+          { text: '二级页顶栏：分段器容器胶囊底色', img: 'phrase', tag: '分段器底色 5%/10%', boxes: [{l:16.0,t:9.5,w:68.0,h:11.5}] }
+        ],
+        cols: [
+          { argb: '#0D000000' }, { argb: '#1AFFFFFF' },
+          { argb: '#0D000000', note: '' }, { argb: '#1AFFFFFF', note: '' },
+          { argb: '#0D000000' }, { argb: '#1AFFFFFF' },
+          { argb: '#1AFFFFFF', note: '' }
         ]
       },
       {
@@ -1320,7 +1338,7 @@
     const tabs = [
       { id: 'primary', label: '焦点色 primary (3)' },
       { id: 'natural', label: '非焦点色 natural (7)' },
-      { id: 'custom', label: '特定色 custom (13)' },
+      { id: 'custom', label: '特定色 custom (14)' },
       { id: 'unused', label: '未启用 / 保留 (8)' }
     ];
 
@@ -2109,7 +2127,7 @@
       sceneUid = 0;
       renderTenColTable('primary', 'primaryBody', '1. 焦点色 primary（已启用 3 个）');
       renderTenColTable('natural', 'naturalBody', '2. 非焦点色 natural（已启用 7 个）');
-      renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 13 个）');
+      renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 14 个）');
       updateVerifyProgress();
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       if (q) {

@@ -45,11 +45,11 @@
 | `natural_4` | • 顶部工具栏图标、宫格名称、未选中 Tab、拼音串 (`colorSecondary`) | `#000000 · 55%`<br>(`#8C000000`) | `#FFFFFF · 55%`<br>(`#8CFFFFFF`) | `#000000 · 55%`<br>(`#8C000000`) | `#FFFFFF · 55%`<br>(`#8CFFFFFF`) | `#000000 · 55%`<br>(`#8C000000`) | `#FFFFFF · 55%`<br>(`#8CFFFFFF`) | `#FFFFFF · 55%`<br>(`#8CFFFFFF`) |
 | `natural_5` | • 26 键右上角数字/符号角标、`/英`、`/全` 副标 | `#000000 · 38%`<br>(`#61000000`) | `#FFFFFF · 38%`<br>(`#61FFFFFF`) | `#000000 · 38%`<br>(`#61000000`) | `#FFFFFF · 38%`<br>(`#61FFFFFF`) | `#000000 · 38%`<br>(`#61000000`) | `#FFFFFF · 38%`<br>(`#61FFFFFF`) | `#FFFFFF · 38%`<br>(`#61FFFFFF`) |
 | `natural_6` | • 弱提示 / 置灰态（空格键装饰图标、列表展开箭头、定制工具栏置灰固定图标，`colorQuaternary`） | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 30%`<br>(`#4DFFFFFF`) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 30%`<br>(`#4DFFFFFF`) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 30%`<br>(`#4DFFFFFF`) | `#FFFFFF · 30%`<br>(`#4DFFFFFF`) |
-| `natural_7` | • 弱底色 / 按压叠加层：二级页顶栏分段器容器胶囊底色（`colorButtonNormal`）；主按钮（`primary_1`）/ 候选栏 / 二级页 / 液态按键通用按压叠加 | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) |
+| `natural_7` | • 通用按压叠加层：主按钮（`primary_1`）/ 候选栏 / 二级页底板 / 液态按键按压叠加 | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) |
 
 ---
 
-## 4. 特定色 `custom`（已启用 13 个，按 7 场景 `colorOverrides` 覆写）
+## 4. 特定色 `custom`（已启用 14 个，按 7 场景 `colorOverrides` 覆写）
 
 | 代号 | 真实使用场景 | 默认 Light | 默认 Dark | 液态 Light *(复用默认白)* | 液态 Dark *(复用默认黑)* | 智慧 Light | 智慧 Dark | 负一屏 Dark *(复用默认黑)* |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -58,6 +58,7 @@
 | `CUSTOM_BG3` | • 通用背景 3：候选词按压态胶囊底色（浅色 50% 白提亮 / 深色 15% 白提亮） | `#FFFFFF · 50%`<br>(`#80FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#FFFFFF · 50%`<br>(`#80FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#FFFFFF · 50%`<br>(`#80FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) |
 | `CUSTOM_BG4` | • 通用背景 4：二级页顶栏圆形返回 / 搜索等控件按钮底色（`colorControlNormal`） | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) |
 | `CUSTOM_BG5` *(需新增)* | • 通用背景 5：主键盘按键长按 / 点击弹泡底色 | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#555555 · 100%`<br>(`#FF555555`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#555555 · 100%`<br>(`#FF555555`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#555555 · 100%`<br>(`#FF555555`) | `#555555 · 100%`<br>(`#FF555555`) |
+| `CUSTOM_BG6` *(需新增)* | • 通用背景 6：二级页顶栏分段器容器胶囊底色（`colorButtonNormal`） | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) | `#FFFFFF · 10%`<br>(`#1AFFFFFF`) |
 | `CUSTOM_LINK` | • 候选词首选、「恢复默认」「我的短语」「去开启」文字链 | `#256FFF · 100%`<br>(`#FF256FFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) | `#256FFF · 100%`<br>(`#FF256FFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) | `#256FFF · 100%`<br>(`#FF256FFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) |
 | `CUSTOM_BORDER` | • 通用分割线：符号面板网格分割线、二级页列表分割线 (`listDivider`，候选词垂直分割线单独考虑) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) |
 | `CUSTOM_INVERT1` | • 键块背景 1：普通字符键、数字键、空格键常态；默认/智慧功能键按压互换 | `#FFFFFF · 90%`<br>(`#E6FFFFFF`) | `#6A6B6E · 60%`<br>(`#996A6B6E`) | `#FFFFFF · 90%`<br>(`#E6FFFFFF`) | `#6A6B6E · 60%`<br>(`#996A6B6E`) | `#FFFFFF · 80%`<br>(`#CCFFFFFF`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#6A6B6E · 60%`<br>(`#996A6B6E`) |
