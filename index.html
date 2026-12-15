@@ -1496,8 +1496,18 @@
     const WIN_NAME_PREFIX = '__SKMP_COLOR_STATE_V10__:';
     const DEFAULT_VERIFIED = {
       primary: {
-        primary_1: [0, 1, 2, 3, 4],
-        primary_3: [0, 1, 2, 3, 4]
+        primary_1: [0, 1, 2, 3, 4, 5, 6],
+        primary_3: [0, 1, 2, 3, 4],
+        primary_invert1: [0, 1, 2, 3, 4, 5, 6]
+      },
+      natural: {
+        natural_1: [0, 1, 2, 3, 4, 5, 6],
+        natural_2: [0, 1, 2, 3, 4, 5, 6],
+        natural_3: [0, 1, 2, 3, 4, 5, 6],
+        natural_4: [0, 1, 2, 3, 4, 5, 6],
+        natural_5: [0, 1, 2, 3, 4, 5, 6],
+        natural_6: [0, 1, 2, 3, 4, 5, 6],
+        natural_7: [0, 1, 2, 3, 4, 5, 6]
       }
     };
 
@@ -1782,7 +1792,7 @@
       showToast('已恢复初始色值');
     }
 
-    function exportTokensJson() {
+    function buildExportJsonString() {
       const data = getActiveData();
       const out = {};
       ['primary', 'natural', 'custom'].forEach(grp => {
@@ -1810,8 +1820,33 @@
           });
         });
       });
-      copyText(JSON.stringify(out, null, 2));
+      return JSON.stringify(out, null, 2);
+    }
+
+    function exportTokensJson() {
+      copyText(buildExportJsonString());
       showToast('已复制 10 场景完整 JSON');
+    }
+
+    function saveProgressAndSync() {
+      if (isEditMode && draftData) {
+        liveData = JSON.parse(JSON.stringify(draftData));
+      }
+      persistData(liveData);
+      const jsonStr = buildExportJsonString();
+      copyText(jsonStr);
+      try {
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'skmp-color-state.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (e) {}
+      showToast('✓ 已保存进度并复制 JSON，直接 ⌘V 发给助手即可永久固化');
     }
 
     function getDraftCell(grp, rowId, colIdx) {
