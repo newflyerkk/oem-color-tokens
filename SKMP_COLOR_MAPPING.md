@@ -49,7 +49,7 @@
 
 ---
 
-## 4. 特定色 `custom`（已启用 12 个，按 7 场景 `colorOverrides` 覆写）
+## 4. 特定色 `custom`（已启用 13 个，按 7 场景 `colorOverrides` 覆写）
 
 | 代号 | 真实使用场景 | 默认 Light | 默认 Dark | 液态 Light *(复用默认白)* | 液态 Dark *(复用默认黑)* | 智慧 Light | 智慧 Dark | 负一屏 Dark *(复用默认黑)* |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -57,6 +57,7 @@
 | `CUSTOM_BG2` | • 通用背景 2：cand 候选栏 / 工具栏卡片底板、模式切换卡片底板 | `#FFFFFF · 90%`<br>(`#E6FFFFFF`) | `#6A6B6E · 50%`<br>(`#7F6A6B6E`) | `#FFFFFF · 90%`<br>(`#E6FFFFFF`) | `#6A6B6E · 50%`<br>(`#7F6A6B6E`) | `#FFFFFF · 80%`<br>(`#CCFFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#6A6B6E · 50%`<br>(`#7F6A6B6E`) |
 | `CUSTOM_BG3` | • 通用背景 3：候选词按压态胶囊底色（浅色 50% 白提亮 / 深色 15% 白提亮） | `#FFFFFF · 50%`<br>(`#80FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#FFFFFF · 50%`<br>(`#80FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#FFFFFF · 50%`<br>(`#80FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) | `#FFFFFF · 15%`<br>(`#26FFFFFF`) |
 | `CUSTOM_BG4` | • 通用背景 4：二级页顶栏圆形返回 / 搜索等控件按钮底色（`colorControlNormal`） | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 5%`<br>(`#0D000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) |
+| `CUSTOM_BG5` *(需新增)* | • 通用背景 5：主键盘按键长按 / 点击弹泡底色 | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#555555 · 100%`<br>(`#FF555555`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#555555 · 100%`<br>(`#FF555555`) | `#FFFFFF · 100%`<br>(`#FFFFFFFF`) | `#555555 · 100%`<br>(`#FF555555`) | `#555555 · 100%`<br>(`#FF555555`) |
 | `CUSTOM_LINK` | • 候选词首选、「恢复默认」「我的短语」「去开启」文字链 | `#256FFF · 100%`<br>(`#FF256FFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) | `#256FFF · 100%`<br>(`#FF256FFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) | `#256FFF · 100%`<br>(`#FF256FFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) | `#669BFF · 100%`<br>(`#FF669BFF`) |
 | `CUSTOM_BORDER` | • 通用分割线：符号面板网格分割线、二级页列表分割线 (`listDivider`，候选词垂直分割线单独考虑) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#000000 · 20%`<br>(`#33000000`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) |
 | `CUSTOM_INVERT1` | • 键块背景 1：普通字符键、数字键、空格键常态；默认/智慧功能键按压互换 | `#FFFFFF · 90%`<br>(`#E6FFFFFF`) | `#6A6B6E · 60%`<br>(`#996A6B6E`) | `#FFFFFF · 90%`<br>(`#E6FFFFFF`) | `#6A6B6E · 60%`<br>(`#996A6B6E`) | `#FFFFFF · 80%`<br>(`#CCFFFFFF`) | `#FFFFFF · 20%`<br>(`#33FFFFFF`) | `#6A6B6E · 60%`<br>(`#996A6B6E`) |

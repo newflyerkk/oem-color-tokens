@@ -1144,6 +1144,25 @@
         ]
       },
       {
+        id: 'CUSTOM_BG5', name: '通用背景 5：按键弹泡底色',
+        tip: {
+          title: '新增 Token 提示（待与开发确认）',
+          lines: [
+            '原 COLOR_TOKENS.md 仅有 CUSTOM_BG1 ~ BG4，现已全部占满。',
+            '• 需与开发确认新增 CUSTOM_BG5 枚举项；或若 CUSTOM_MASK 确认释放，可评估由其替代承载。'
+          ]
+        },
+        scenes: [
+          { text: '主键盘：按键长按 / 点击弹泡容器底色' }
+        ],
+        cols: [
+          { argb: '#FFFFFFFF' }, { argb: '#FF555555' },
+          { argb: '#FFFFFFFF', note: '' }, { argb: '#FF555555', note: '' },
+          { argb: '#FFFFFFFF' }, { argb: '#FF555555' },
+          { argb: '#FF555555', note: '' }
+        ]
+      },
+      {
         id: 'CUSTOM_LINK', name: '文字链 / 高亮文字',
         scenes: [
           { text: '候选词栏：首选候选词高亮文字', img: 'cand_press', tag: '候选词首选', boxes: [{l:2.5,t:12.0,w:27.0,h:10.5}] },
@@ -1301,7 +1320,7 @@
     const tabs = [
       { id: 'primary', label: '焦点色 primary (3)' },
       { id: 'natural', label: '非焦点色 natural (7)' },
-      { id: 'custom', label: '特定色 custom (12)' },
+      { id: 'custom', label: '特定色 custom (13)' },
       { id: 'unused', label: '未启用 / 保留 (8)' }
     ];
 
@@ -2090,7 +2109,7 @@
       sceneUid = 0;
       renderTenColTable('primary', 'primaryBody', '1. 焦点色 primary（已启用 3 个）');
       renderTenColTable('natural', 'naturalBody', '2. 非焦点色 natural（已启用 7 个）');
-      renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 12 个）');
+      renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 13 个）');
       updateVerifyProgress();
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       if (q) {
