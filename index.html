@@ -1085,7 +1085,7 @@
       {
         id: 'natural_7', name: '弱底色 / 按压叠加层',
         scenes: [
-          { text: '二级页顶栏：分段器胶囊底色、圆形返回 / 搜索等按钮底色', img: 'phrase', tag: '顶栏按钮底色 5%/10%', boxes: [{l:4.5,t:9.5,w:10.5,h:11.5}, {l:85.0,t:9.5,w:10.5,h:11.5}] },
+          { text: '二级页顶栏：分段器容器胶囊底色', img: 'phrase', tag: '分段器底色 5%/10%', boxes: [{l:16.0,t:9.5,w:68.0,h:11.5}] },
           { text: '通用按压叠加层：主按钮（primary_1）、候选栏、二级页底板及液态按键按压叠加', img: 'cand_press', tag: '通用按压叠加层', boxes: [{l:1.8,t:11.5,w:28.5,h:11.8}] }
         ],
         light: { argb: '#0D000000' }, dark: { argb: '#1AFFFFFF' }
@@ -1129,6 +1129,18 @@
           { argb: '#80FFFFFF', note: '' }, { argb: '#26FFFFFF', note: '' },
           { argb: '#80FFFFFF' }, { argb: '#26FFFFFF' },
           { argb: '#26FFFFFF', note: '' }
+        ]
+      },
+      {
+        id: 'CUSTOM_BG4', name: '通用背景 4：二级页顶栏圆形按钮底色',
+        scenes: [
+          { text: '二级页顶栏：圆形返回 / 搜索等控件按钮底色', img: 'phrase', tag: '圆形控件底色 5%/20%', boxes: [{l:4.5,t:9.5,w:10.5,h:11.5}, {l:85.0,t:9.5,w:10.5,h:11.5}] }
+        ],
+        cols: [
+          { argb: '#0D000000' }, { argb: '#33FFFFFF' },
+          { argb: '#0D000000', note: '' }, { argb: '#33FFFFFF', note: '' },
+          { argb: '#0D000000' }, { argb: '#33FFFFFF' },
+          { argb: '#33FFFFFF', note: '' }
         ]
       },
       {
@@ -1275,8 +1287,7 @@
       { id: 'primary_2 / 4', old: '品牌色 30% / 5%（待激活按钮 / 次背景）', reason: 'Figma 全稿中无 30% / 5% 透明蓝使用场景，建议不启用（primary_3 已启用承接半透明高亮背景）' },
       { id: 'primary_5', old: '主按钮按下态', reason: '已与开发确认，主按钮按下态统一通过在 primary_1 上叠加 natural_7（Light 5%黑 / Dark 10%白）实现，无需单独启用' },
       { id: 'primary_6', old: 'HSB 偏移辅助色（用于渐变终点）', reason: 'Figma 原稿中无品牌双色渐变场景，建议不启用' },
-      { id: 'GRADIENT_1 ~ 4', old: '特殊按钮 / 标签 / 柔光双色渐变', reason: 'Figma 原稿中无品牌双色渐变按钮或标签，建议不启用' },
-      { id: 'CUSTOM_BG4', old: '预留通用背景槽位', reason: '键块底色已迁移至 CUSTOM_INVERT1 / 2，BG1~3 已满足现有通用背景，BG4 保留作为后续通用背景扩展位' }
+      { id: 'GRADIENT_1 ~ 4', old: '特殊按钮 / 标签 / 柔光双色渐变', reason: 'Figma 原稿中无品牌双色渐变按钮或标签，建议不启用' }
     ];
 
     const colClasses = [
@@ -1290,8 +1301,8 @@
     const tabs = [
       { id: 'primary', label: '焦点色 primary (3)' },
       { id: 'natural', label: '非焦点色 natural (7)' },
-      { id: 'custom', label: '特定色 custom (11)' },
-      { id: 'unused', label: '未启用 / 保留 (9)' }
+      { id: 'custom', label: '特定色 custom (12)' },
+      { id: 'unused', label: '未启用 / 保留 (8)' }
     ];
 
     function getFixedTopHeight() {
@@ -2079,7 +2090,7 @@
       sceneUid = 0;
       renderTenColTable('primary', 'primaryBody', '1. 焦点色 primary（已启用 3 个）');
       renderTenColTable('natural', 'naturalBody', '2. 非焦点色 natural（已启用 7 个）');
-      renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 11 个）');
+      renderTenColTable('custom',  'customBody',  '3. 特定色 custom（已启用 12 个）');
       updateVerifyProgress();
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       if (q) {
