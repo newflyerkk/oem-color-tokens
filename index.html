@@ -382,19 +382,26 @@
       background: rgba(74, 222, 128, 0.16);
     }
     .cell-verify-dot.is-unverified {
-      color: currentColor;
-      opacity: 0.36;
+      color: #D97706;
+      opacity: 0.9;
     }
     .cell-verify-dot.is-unverified:hover {
+      opacity: 1;
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .col-default-dark .cell-verify-dot.is-unverified,
+    .col-minus1-dark .cell-verify-dot.is-unverified,
+    .col-liquid-dark .cell-verify-dot.is-unverified,
+    .col-smart-dark .cell-verify-dot.is-unverified {
+      color: #FBBF24;
       opacity: 0.92;
-      background: rgba(0, 0, 0, 0.08);
     }
     .col-default-dark .cell-verify-dot.is-unverified:hover,
     .col-minus1-dark .cell-verify-dot.is-unverified:hover,
     .col-liquid-dark .cell-verify-dot.is-unverified:hover,
     .col-smart-dark .cell-verify-dot.is-unverified:hover {
-      opacity: 0.95;
-      background: rgba(255, 255, 255, 0.14);
+      opacity: 1;
+      background: rgba(251, 191, 36, 0.16);
     }
     .edit-verify-label {
       display: inline-flex;
