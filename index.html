@@ -784,50 +784,48 @@
     <!-- Header Area (Frameless) -->
     <div class="space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- Left: Title + 3-Page Switcher + Hover Base Color Info -->
+        <!-- Left: Title + Hover Base Color Info + Verify Progress -->
         <div class="min-w-0">
-          <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5 flex-wrap">
             <h1 class="text-lg font-semibold tracking-tight">新 OEM 输入法设计规范</h1>
-            <div class="page-switcher" role="tablist" aria-label="设计规范页面切换">
-              <button type="button" data-page="color" onclick="switchPage('color')" class="page-switch-btn active">颜色 Color</button>
-              <button type="button" data-page="typography" onclick="switchPage('typography')" class="page-switch-btn">文字 Typography</button>
-              <button type="button" data-page="icons" onclick="switchPage('icons')" class="page-switch-btn">图标 Icon</button>
-            </div>
-            <div id="baseTipWrap" class="base-tip-wrap">
-              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[11px] text-[var(--muted-foreground)] cursor-default hover:text-[var(--foreground)] transition">
-                <span class="inline-flex items-center -space-x-1">
-                  <span class="w-2.5 h-2.5 rounded-full border border-white/80" style="background:#256FFF;"></span>
-                  <span class="w-2.5 h-2.5 rounded-full border border-white/80" style="background:#5790FF;"></span>
-                  <span class="w-2.5 h-2.5 rounded-full border border-black/20" style="background:#000000;"></span>
+            <div id="baseTipWrap" class="flex items-center gap-2.5 flex-wrap">
+              <div class="base-tip-wrap">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[11px] text-[var(--muted-foreground)] cursor-default hover:text-[var(--foreground)] transition">
+                  <span class="inline-flex items-center -space-x-1">
+                    <span class="w-2.5 h-2.5 rounded-full border border-white/80" style="background:#256FFF;"></span>
+                    <span class="w-2.5 h-2.5 rounded-full border border-white/80" style="background:#5790FF;"></span>
+                    <span class="w-2.5 h-2.5 rounded-full border border-black/20" style="background:#000000;"></span>
+                  </span>
+                  <span>基色说明</span>
                 </span>
-                <span>基色说明</span>
-              </span>
-              <div class="base-tip-pop">
-                <div class="text-[11px] font-semibold text-[var(--foreground)] mb-2">全局基础色参考</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)]">
-                  <div class="flex items-center gap-1.5">
-                    <span>primary 浅色基</span>
-                    <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:rgba(37,111,255,0.9);"></span>
-                    <span class="font-mono text-[var(--foreground)]">#256FFF · 90%</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span>primary 深色基</span>
-                    <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#5790FF;"></span>
-                    <span class="font-mono text-[var(--foreground)]">#5790FF · 100%</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span>CUSTOM_LINK</span>
-                    <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#256FFF;"></span>
-                    <span class="font-mono text-[var(--foreground)]">#256FFF / #669BFF</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <span>natural 基色</span>
-                    <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#000000;"></span>
-                    <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#FFFFFF;"></span>
-                    <span class="font-mono text-[var(--foreground)]">#000000 / #FFFFFF</span>
+                <div class="base-tip-pop">
+                  <div class="text-[11px] font-semibold text-[var(--foreground)] mb-2">全局基础色参考</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)]">
+                    <div class="flex items-center gap-1.5">
+                      <span>primary 浅色基</span>
+                      <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:rgba(37,111,255,0.9);"></span>
+                      <span class="font-mono text-[var(--foreground)]">#256FFF · 90%</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span>primary 深色基</span>
+                      <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#5790FF;"></span>
+                      <span class="font-mono text-[var(--foreground)]">#5790FF · 100%</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span>CUSTOM_LINK</span>
+                      <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#256FFF;"></span>
+                      <span class="font-mono text-[var(--foreground)]">#256FFF / #669BFF</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span>natural 基色</span>
+                      <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#000000;"></span>
+                      <span class="inline-block w-3.5 h-3.5 rounded border border-black/15" style="background:#FFFFFF;"></span>
+                      <span class="font-mono text-[var(--foreground)]">#000000 / #FFFFFF</span>
+                    </div>
                   </div>
                 </div>
               </div>
+              <span id="navVerifyProgress" class="font-mono text-[11px] text-[var(--muted-foreground)]"></span>
             </div>
           </div>
           <p id="pageSubtitle" class="text-xs text-[var(--muted-foreground)] mt-1">
@@ -835,17 +833,11 @@
           </p>
         </div>
 
-        <!-- Right: Color Page Search + Actions + Highlighted Edit Mode Button -->
-        <div id="colorToolbar" class="flex items-center gap-2 flex-wrap ml-auto">
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="搜索代号、场景或色值..."
-            class="h-8 w-48 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-xs outline-none focus:border-[var(--primary)]"
-          />
-          <button onclick="exportTokensJson()" class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" title="复制最新 10 场景 JSON 数据（含已校验状态）">
-            导出 JSON
-          </button>
+        <!-- Right: Global 3-Page Switcher -->
+        <div class="page-switcher ml-auto" role="tablist" aria-label="设计规范页面切换">
+          <button type="button" data-page="color" onclick="switchPage('color')" class="page-switch-btn active">颜色 Color</button>
+          <button type="button" data-page="typography" onclick="switchPage('typography')" class="page-switch-btn">文字 Typography</button>
+          <button type="button" data-page="icons" onclick="switchPage('icons')" class="page-switch-btn">图标 Icon</button>
         </div>
       </div>
 
@@ -859,12 +851,19 @@
       </div>
     </div>
 
-    <!-- Color Page Sub-Navigation (Only visible on Color page) -->
-    <nav id="colorSubNav" class="py-1 flex items-center justify-between gap-2 flex-wrap">
+    <!-- Color Page Sub-Navigation (Only visible on Color page): Left Tabs + Right Search & Actions -->
+    <nav id="colorSubNav" class="py-1 flex items-center justify-between gap-3 flex-wrap">
       <div id="tabBar" class="flex flex-wrap items-center gap-1.5"></div>
-      <div class="flex items-center gap-3">
-        <span id="navVerifyProgress" class="font-mono text-[11px] text-[var(--muted-foreground)]"></span>
-        <span class="text-[11px] text-[var(--muted-foreground)] hidden sm:inline">点击分类快速定位</span>
+      <div id="colorToolbar" class="flex items-center gap-2 flex-wrap ml-auto">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="搜索代号、场景或色值..."
+          class="h-8 w-48 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-xs outline-none focus:border-[var(--primary)]"
+        />
+        <button onclick="exportTokensJson()" class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" title="复制最新 10 场景 JSON 数据（含已校验状态）">
+          导出 JSON
+        </button>
       </div>
     </nav>
     </div>
@@ -2536,7 +2535,7 @@
           ${cell.note ? `<div class="text-[9.5px] opacity-75 leading-tight mt-0.5">${cell.note}</div>` : ''}
         `;
       }
-      const statusDot = `<span class="cell-verify-dot readonly-verify ${cell.verified ? 'is-verified' : 'is-unverified'}">${verifyBtnInner(Boolean(cell.verified))}</span>`;
+      const statusDot = `<span class=\"cell-verify-dot readonly-verify ${cell.verified ? 'is-verified' : 'is-unverified'}\">${verifyBtnInner(Boolean(cell.verified))}</span>`;
       return `
         ${statusDot}
         <div class="flex flex-col items-center justify-start min-h-[82px]">
