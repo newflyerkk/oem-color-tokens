@@ -680,6 +680,7 @@
       font-weight: 600;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
+    .hidden-page,
     .page-view.hidden-page {
       display: none !important;
     }
@@ -1341,43 +1342,6 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <div id="toast" class="toast">已复制</div>
-  <div id="rowTipPop" class="row-tip-pop"></div>
-
-  <!-- Hover Floating Preview Popover -->
-  <div id="previewPopover" class="preview-popover">
-    <div class="flex items-center justify-between gap-2 mb-2">
-      <span id="popTitle" class="text-xs font-semibold truncate"></span>
-      <span class="text-[10px] text-[var(--muted-foreground)] shrink-0">点击查看大图</span>
-    </div>
-    <div id="popViewport" class="kb-viewport"></div>
-    <div id="popDesc" class="text-[11px] text-[var(--muted-foreground)] mt-2 leading-snug"></div>
-  </div>
-
-  <!-- Import JSON Modal -->
-  <div id="importModal" class="modal-backdrop" onclick="if(event.target===this) closeImportModal()">
-    <div class="modal-card">
-      <div class="flex items-center justify-between gap-2 mb-2.5">
-        <div>
-          <div class="text-sm font-semibold">导入 JSON 恢复进度</div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">粘贴之前「导出 JSON」的内容，恢复所有色值修改与已校验状态</div>
-        </div>
-        <button onclick="closeImportModal()" class="w-7 h-7 rounded-lg border border-[var(--border)] flex items-center justify-center text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
-      </div>
-      <textarea id="importJsonText" rows="8" placeholder='粘贴 JSON 内容，例如 {"primary": {...}}' class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 font-mono text-[11px] outline-none focus:border-blue-500 resize-y"></textarea>
-      <div class="mt-3 flex items-center justify-between gap-2">
-        <label class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">
-          选择 .json 文件
-          <input id="importJsonFile" type="file" accept=".json,application/json" class="hidden" onchange="onImportFileSelected(event)" />
-        </label>
-        <div class="flex items-center gap-2">
-          <button onclick="closeImportModal()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">取消</button>
-          <button onclick="confirmImportJson()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 transition">确认导入</button>
-        </div>
-      </div>
-    </div>
 
     <!-- ==================== OPPO OS17 PAGE 1: COLOR & MATERIAL ==================== -->
     <div id="oppo-page-color" class="page-view hidden-page space-y-8">
@@ -1530,6 +1494,43 @@
 
       <!-- Interactive Component Showcase Stage -->
       <div id="oppoCompStage" class="oppo-stage flat-light space-y-6"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">已复制</div>
+  <div id="rowTipPop" class="row-tip-pop"></div>
+
+  <!-- Hover Floating Preview Popover -->
+  <div id="previewPopover" class="preview-popover">
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <span id="popTitle" class="text-xs font-semibold truncate"></span>
+      <span class="text-[10px] text-[var(--muted-foreground)] shrink-0">点击查看大图</span>
+    </div>
+    <div id="popViewport" class="kb-viewport"></div>
+    <div id="popDesc" class="text-[11px] text-[var(--muted-foreground)] mt-2 leading-snug"></div>
+  </div>
+
+  <!-- Import JSON Modal -->
+  <div id="importModal" class="modal-backdrop" onclick="if(event.target===this) closeImportModal()">
+    <div class="modal-card">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div>
+          <div class="text-sm font-semibold">导入 JSON 恢复进度</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">粘贴之前「导出 JSON」的内容，恢复所有色值修改与已校验状态</div>
+        </div>
+        <button onclick="closeImportModal()" class="w-7 h-7 rounded-lg border border-[var(--border)] flex items-center justify-center text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
+      </div>
+      <textarea id="importJsonText" rows="8" placeholder='粘贴 JSON 内容，例如 {"primary": {...}}' class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 font-mono text-[11px] outline-none focus:border-blue-500 resize-y"></textarea>
+      <div class="mt-3 flex items-center justify-between gap-2">
+        <label class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition">
+          选择 .json 文件
+          <input id="importJsonFile" type="file" accept=".json,application/json" class="hidden" onchange="onImportFileSelected(event)" />
+        </label>
+        <div class="flex items-center gap-2">
+          <button onclick="closeImportModal()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">取消</button>
+          <button onclick="confirmImportJson()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-medium hover:bg-blue-700 transition">确认导入</button>
+        </div>
+      </div>
     </div>
 
   </div>
