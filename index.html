@@ -962,23 +962,13 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased px-5 md:px-6 pb-8 pt-0">
   <!-- Fixed Header + Tab Navigation Shell -->
   <div id="fixedTopShell" class="fixed-top-shell">
-    <div class="max-w-[1440px] mx-auto px-5 md:px-6 pt-5 pb-3.5 space-y-4">
+    <div class="max-w-[1560px] mx-auto px-5 md:px-6 pt-5 pb-3.5 space-y-4">
     <!-- Header Area (Frameless) -->
     <div class="space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <!-- Left: Title + Hover Base Color Info + Verify Progress -->
         <div class="min-w-0">
           <div class="flex items-center gap-2.5 flex-wrap">
-            <div class="brand-switcher" role="tablist" aria-label="厂商规范切换">
-              <button type="button" data-brand="honor" onclick="switchBrand('honor')" class="brand-switch-btn active">
-                <span class="brand-dot" style="background:#256FFF;"></span>
-                <span>荣耀 HONOR</span>
-              </button>
-              <button type="button" data-brand="oppo" onclick="switchBrand('oppo')" class="brand-switch-btn">
-                <span class="brand-dot" style="background:#0066FF;"></span>
-                <span>OPPO OS17</span>
-              </button>
-            </div>
             <h1 id="mainTitle" class="text-lg font-semibold tracking-tight">荣耀 HONOR 输入法设计规范</h1>
             <div id="baseTipWrap" class="flex items-center gap-2.5 flex-wrap">
               <div class="base-tip-wrap">
@@ -1025,18 +1015,16 @@
           </p>
         </div>
 
-        <!-- Right: Honor 3-Page Switcher -->
-        <div id="honorPageSwitcher" class="page-switcher ml-auto" role="tablist" aria-label="荣耀设计规范页面切换">
-          <button type="button" data-page="color" onclick="switchPage('color')" class="page-switch-btn active">颜色 Color</button>
-          <button type="button" data-page="typography" onclick="switchPage('typography')" class="page-switch-btn">文字 Typography</button>
-          <button type="button" data-page="icons" onclick="switchPage('icons')" class="page-switch-btn">图标 Icon</button>
-        </div>
-        <!-- Right: OPPO OS17 4-Page Switcher -->
-        <div id="oppoPageSwitcher" class="page-switcher ml-auto hidden-page" role="tablist" aria-label="OPPO OS17 设计规范页面切换">
-          <button type="button" data-oppo-page="color" onclick="switchOppoPage('color')" class="page-switch-btn active">颜色与质感 Color</button>
-          <button type="button" data-oppo-page="typography" onclick="switchOppoPage('typography')" class="page-switch-btn">文字 Typography</button>
-          <button type="button" data-oppo-page="icons" onclick="switchOppoPage('icons')" class="page-switch-btn">图标 Icon</button>
-          <button type="button" data-oppo-page="components" onclick="switchOppoPage('components')" class="page-switch-btn">组件库 Components</button>
+        <!-- Right: Top-Level Brand Switcher -->
+        <div class="brand-switcher ml-auto" role="tablist" aria-label="厂商规范切换">
+          <button type="button" data-brand="honor" onclick="switchBrand('honor')" class="brand-switch-btn active">
+            <span class="brand-dot" style="background:#256FFF;"></span>
+            <span>荣耀 HONOR</span>
+          </button>
+          <button type="button" data-brand="oppo" onclick="switchBrand('oppo')" class="brand-switch-btn">
+            <span class="brand-dot" style="background:#0066FF;"></span>
+            <span>OPPO OS17</span>
+          </button>
         </div>
       </div>
 
@@ -1050,9 +1038,19 @@
       </div>
     </div>
 
-    <!-- Color Page Sub-Navigation (Only visible on Color page): Left Tabs + Right Search & Actions -->
+    <!-- Row 2 Navigation: Left Page Switcher (Color / Typography / Icon / Components) + Right Search & Actions -->
     <nav id="colorSubNav" class="py-1 flex items-center justify-between gap-3 flex-wrap">
-      <div id="tabBar" class="flex flex-wrap items-center gap-1.5"></div>
+      <div id="honorPageSwitcher" class="page-switcher" role="tablist" aria-label="荣耀设计规范页面切换">
+        <button type="button" data-page="color" onclick="switchPage('color')" class="page-switch-btn active">颜色 Color</button>
+        <button type="button" data-page="typography" onclick="switchPage('typography')" class="page-switch-btn">文字 Typography</button>
+        <button type="button" data-page="icons" onclick="switchPage('icons')" class="page-switch-btn">图标 Icon</button>
+      </div>
+      <div id="oppoPageSwitcher" class="page-switcher hidden-page" role="tablist" aria-label="OPPO OS17 设计规范页面切换">
+        <button type="button" data-oppo-page="color" onclick="switchOppoPage('color')" class="page-switch-btn active">颜色与质感 Color</button>
+        <button type="button" data-oppo-page="typography" onclick="switchOppoPage('typography')" class="page-switch-btn">文字 Typography</button>
+        <button type="button" data-oppo-page="icons" onclick="switchOppoPage('icons')" class="page-switch-btn">图标 Icon</button>
+        <button type="button" data-oppo-page="components" onclick="switchOppoPage('components')" class="page-switch-btn">组件库 Components</button>
+      </div>
       <div id="colorToolbar" class="flex items-center gap-2 flex-wrap ml-auto">
         <input
           id="searchInput"
@@ -1071,9 +1069,16 @@
   <!-- Spacer synced to Fixed Header + Tab height -->
   <div id="fixedTopSpacer" style="height: 152px;"></div>
 
-  <div class="max-w-[1440px] mx-auto space-y-8">
+  <div class="max-w-[1560px] mx-auto space-y-8">
     <!-- ==================== PAGE 1: COLOR ==================== -->
-    <div id="page-color" class="page-view space-y-8">
+    <div id="page-color" class="page-view">
+      <div class="flex flex-col lg:flex-row items-start gap-5">
+        <!-- Left Sticky Category Navigation Rail -->
+        <aside id="colorSideRail" class="w-full lg:w-[156px] shrink-0 lg:sticky self-start" style="top: calc(var(--fixed-top-h, 136px) + 14px);">
+          <div id="tabBar" class="flex flex-row lg:flex-col flex-wrap gap-1.5"></div>
+        </aside>
+        <!-- Right Main Color Tables -->
+        <div class="flex-1 min-w-0 w-full space-y-8">
 
     <!-- Primary Table (10-Scene Unified) -->
     <div id="sec-primary" class="anchor-sec token-card">
@@ -1176,7 +1181,8 @@
       </div>
     </div>
 
-
+        </div>
+      </div>
     </div>
 
     <!-- ==================== PAGE 2: TYPOGRAPHY ==================== -->
@@ -2105,7 +2111,7 @@
       const toolbar = document.getElementById('colorToolbar');
       const baseTip = document.getElementById('baseTipWrap');
       const banner = document.getElementById('editBanner');
-      if (subNav) subNav.style.display = isColor ? '' : 'none';
+      if (subNav) subNav.style.display = '';
       if (toolbar) toolbar.style.display = isColor ? '' : 'none';
       if (baseTip) baseTip.style.display = isColor ? '' : 'none';
       if (banner && !isColor) banner.classList.add('hidden');
@@ -2132,8 +2138,10 @@
     }
 
     function syncFixedTopSpacer() {
+      const h = getFixedTopHeight();
+      document.documentElement.style.setProperty('--fixed-top-h', h + 'px');
       const spacer = document.getElementById('fixedTopSpacer');
-      if (spacer) spacer.style.height = (getFixedTopHeight() + 14) + 'px';
+      if (spacer) spacer.style.height = (h + 14) + 'px';
     }
 
     let scrollLockTimer = null;
@@ -3855,7 +3863,7 @@
         const toolbar = document.getElementById('colorToolbar');
         const baseTip = document.getElementById('baseTipWrap');
         const banner = document.getElementById('editBanner');
-        if (subNav) subNav.style.display = 'none';
+        if (subNav) subNav.style.display = '';
         if (toolbar) toolbar.style.display = 'none';
         if (baseTip) baseTip.style.display = 'none';
         if (banner) banner.classList.add('hidden');
