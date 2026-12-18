@@ -1674,6 +1674,9 @@
         </div>
       </div>
 
+      <!-- COUIDemo 17.0.8 UIKit 9-Category Filter Bar -->
+      <div id="oppoCompCatBar" class="token-card p-3 flex flex-wrap items-center gap-1.5"></div>
+
       <!-- Interactive Component Showcase Stage -->
       <div id="oppoCompStage" class="oppo-stage flat-light space-y-6"></div>
     </div>
@@ -3583,7 +3586,7 @@
       color: 'ColorOS 17 · 无质感（浅色/深色）与有质感（浅色/深色毛玻璃）4 套模式 · 18 语义变量 · 4 套高光质感样式',
       typography: 'OPPO Sans 4.0 · COUI 17.0.8 官方 19 级字阶 + 输入法 14 角色（共 33 项 · 全整数行高 · 颜色解耦）',
       icons: '共 311 个纯矢量透明底图标（输入法原稿 145 项 + COUI 17.0.8 官方系统图标 166 项）· 点击复制或下载 SVG',
-      components: 'COUI 17.0.8 官方全套组件（16 类交互还原）+ 输入法键盘组件 · 实时切换浅色/深色与无质感/有质感'
+      components: '完整对齐 COUIDemo-17.0.8 UIKit 9 大分类（48 个高保真交互组件）+ 输入法专属组件 · 支持实时切换浅/深色与质感'
     };
 
     const OPPO_MODES = [
@@ -4480,8 +4483,36 @@
     }
 
     let oppoCheckA = true, oppoCheckB = false, oppoRadioIdx = 0, oppoTabIdx = 0, oppoSliderVal = 68, oppoChipSel = new Set([0, 2]), oppoSearchVal = '';
+    let oppoCompCat = 'all', oppoBottomNavIdx = 0, oppoStepperVal = 3, oppoExpandOpen = true, oppoDownloadState = 0, oppoPwdVisible = false, oppoPrivacyAgree = true;
+
+    const OPPO_COMP_CATS = [
+      { id: 'all', label: '全部组件 (9 大类 · 48 项)' },
+      { id: 'bars', label: '1. 栏 Bars (6)' },
+      { id: 'popups', label: '2. 弹出层 Popups (5)' },
+      { id: 'lists', label: '3. 列表与列表控件 Lists (6)' },
+      { id: 'controls', label: '4. 操作控件 Controls (9)' },
+      { id: 'tips', label: '5. 提示控件 Tips (7)' },
+      { id: 'status', label: '6. 状态与流程 Status (5)' },
+      { id: 'loading', label: '7. 加载 Loading (5)' },
+      { id: 'other', label: '8. 其他与响应式 Other (5)' },
+      { id: 'ime', label: '9. OS17 输入法专属 (5)' }
+    ];
+
+    function setOppoCompCat(cat) {
+      oppoCompCat = cat;
+      renderOppoComponents();
+    }
 
     function renderOppoComponents() {
+      const catBar = document.getElementById('oppoCompCatBar');
+      if (catBar) {
+        catBar.innerHTML = OPPO_COMP_CATS.map(c => `
+          <button type="button" onclick="setOppoCompCat('${c.id}')" class="h-7 px-2.5 rounded-lg text-xs font-medium transition ${oppoCompCat === c.id ? 'bg-[#0080FF] text-white shadow-sm' : 'text-[var(--muted-foreground)] hover:bg-black/5'}">
+            ${c.label}
+          </button>
+        `).join('');
+      }
+
       const stage = document.getElementById('oppoCompStage');
       if (!stage) return;
       const modeKey = `${oppoCompMat}-${oppoCompTheme}`;
@@ -4493,6 +4524,8 @@
       const brandSec = isDark ? 'rgba(26,140,255,0.25)' : 'rgba(0,128,255,0.15)';
       const brandErr = isDark ? '#FF6C61' : '#DB382C';
       const brandOk = isDark ? '#24B232' : '#00BD13';
+      const brandWarn = isDark ? '#F08222' : '#FF7700';
+      const brandRed = isDark ? '#EB493D' : '#EB3B2F';
       const txtPri = isDark ? 'rgba(255,255,255,0.90)' : 'rgba(0,0,0,0.90)';
       const txtSec = isDark ? 'rgba(255,255,255,0.54)' : 'rgba(0,0,0,0.54)';
       const txtTer = isDark ? 'rgba(255,255,255,0.30)' : 'rgba(0,0,0,0.26)';
@@ -4501,6 +4534,7 @@
       const fillThin = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)';
       const fillSolid = isDark ? '#262626' : '#EBEBEB';
       const surfaceBg = isDark ? '#1E1E1E' : '#FFFFFF';
+      const barBg = isDark ? '#1E1E1E' : '#FAFAFA';
       const cardBg = isGlass ? (isDark ? 'rgba(42,42,45,0.88)' : 'rgba(255,255,255,0.92)') : (isDark ? 'rgba(255,255,255,0.10)' : '#FFFFFF');
       const cardBorder = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)';
 
@@ -4514,202 +4548,487 @@
       const kFuncBg = isGlass ? (isDark ? 'rgba(81,80,80,0.37)' : 'rgba(230,231,234,0.85)') : (isDark ? 'rgba(81,80,80,0.37)' : '#BFC3CC');
       const kFuncPress = isGlass ? (isDark ? 'rgba(143,143,143,0.68)' : 'rgba(183,183,183,0.86)') : (isDark ? 'rgba(158,158,158,0.64)' : '#A6ABB7');
       const tbBg = isGlass ? (isDark ? 'rgba(86,85,85,0.62)' : 'rgba(247,247,247,0.80)') : (isDark ? 'rgba(92,91,91,0.70)' : '#FFFFFF');
-      const tbPress = isGlass ? (isDark ? 'rgba(143,143,143,0.68)' : 'rgba(191,195,204,0.85)') : (isDark ? 'rgba(158,158,158,0.64)' : '#BFC3CC');
-      const tbDis = isDark ? 'rgba(255,255,255,0.08)' : (isGlass ? 'rgba(208,211,215,0.70)' : '#D0D3D7');
-
       const toolbarIcons = OPPO_ICONS.filter(x => x.cat === 'toolbar20').slice(0, 5);
 
-      stage.innerHTML = `
-        <!-- 1. COUIButton 按钮体系 -->
+      const show = (id) => oppoCompCat === 'all' || oppoCompCat === id;
+      const dlLabels = ['下载 (24MB)', '下载中 65%', '安装', '打开'];
+      let out = '';
+
+      // ==================== 1. 栏 BARS ====================
+      if (show('bars')) out += `
         <div class="oppo-kb-panel space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <div class="text-sm font-semibold">1. COUIButton 按钮体系（主按钮 / 次按钮 / 无边框 / 警示 / 禁用）</div>
-              <div class="text-[11px] opacity-65 mt-0.5">官方 Token：couiColorPrimary (${brandPri}) · couiColorContainerSolid (${fillSolid}) · 全胶囊圆角 coui_round_corner_full</div>
+              <div class="text-sm font-semibold">1. 栏 Bars（一级标题栏 · 次级标题栏 · 搜索栏 · 底部导航栏 · 工具栏 · 页签栏）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">对齐 COUIDemo「栏」全套导航组件 · 支持大标题、返回胶囊、40dp 搜索栏与红点底部导航</div>
             </div>
-            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">COUIDemo-17.0.8</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="showToast('COUI Primary Button')" class="h-10 px-6 rounded-full text-sm font-medium text-white active:scale-95 transition" style="background:${brandPri};">主要操作按钮</button>
-            <button type="button" onclick="showToast('COUI Secondary Button')" class="h-10 px-6 rounded-full text-sm font-medium active:scale-95 transition" style="background:${brandSec};color:${brandPri};">半透明主题按钮</button>
-            <button type="button" onclick="showToast('COUI Neutral Button')" class="h-10 px-6 rounded-full text-sm font-medium active:scale-95 transition" style="background:${fillSolid};color:${txtPri};">次级中性按钮</button>
-            <button type="button" onclick="showToast('COUI Error Button')" class="h-10 px-6 rounded-full text-sm font-medium text-white active:scale-95 transition" style="background:${brandErr};">删除 / 警示</button>
-            <button type="button" onclick="showToast('COUI Borderless')" class="h-10 px-4 rounded-full text-sm font-medium hover:bg-black/5 transition" style="color:${brandPri};">无边框文字按钮</button>
-            <button type="button" disabled class="h-10 px-6 rounded-full text-sm font-medium cursor-not-allowed" style="background:${brandPri};opacity:0.30;color:#FFFFFF;">禁用状态</button>
-          </div>
-        </div>
-
-        <!-- 2. 选择控件 Switch / CheckBox / Radio / Segmented / Slider -->
-        <div class="oppo-kb-panel space-y-4">
-          <div>
-            <div class="text-sm font-semibold">2. COUI 选择与滑块控件（COUISwitch · COUICheckBox · COUIRadio · COUISegmented · COUISlider）</div>
-            <div class="text-[11px] opacity-65 mt-0.5">全部支持真实点击与拖动交互，采用官方 couiColorPrimary / couiColorControls 轨道色</div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Bars</span>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="rounded-2xl p-4 space-y-4" style="background:${cardBg};border:1px solid ${cardBorder};">
-              <!-- Switch -->
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="text-xs font-semibold">COUISwitch 开关</div>
-                  <div class="text-[11px]" style="color:${txtSec};">当前状态：${oppoSwitchOn ? '开启 (couiColorPrimary)' : '关闭 (couiColorControls)'}</div>
+            <!-- 一级标题栏 + 次级标题栏 -->
+            <div class="rounded-2xl p-4 space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="text-[11px] font-semibold opacity-60">一级标题栏（大标题 28sp） &amp; 次级标题栏（返回圆钮 + 18sp）</div>
+              <div class="rounded-xl px-4 py-3 flex items-center justify-between" style="background:${barBg};border:1px solid ${cardBorder};">
+                <span class="text-[24px] font-medium tracking-tight">输入法设置</span>
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:${fillThin};">🔍</span>
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs" style="background:${fillThin};">⋮</span>
                 </div>
-                <button type="button" onclick="oppoSwitchOn=!oppoSwitchOn;renderOppoComponents();" class="w-12 h-7 rounded-full p-1 transition flex items-center" style="background:${oppoSwitchOn ? brandPri : ctrlTrack};justify-content:${oppoSwitchOn ? 'flex-end' : 'flex-start'};">
-                  <span class="w-5 h-5 rounded-full bg-white shadow"></span>
+              </div>
+              <div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between" style="background:${barBg};border:1px solid ${cardBorder};">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm" style="background:${fillThin};">←</span>
+                  <span class="text-[18px] font-medium">标题栏</span>
+                </div>
+                <span class="text-xs font-medium" style="color:${brandPri};">完成</span>
+              </div>
+            </div>
+
+            <!-- 搜索栏 + 页签栏 -->
+            <div class="rounded-2xl p-4 space-y-3.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="text-[11px] font-semibold opacity-60">搜索栏 COUISearchBar（40dp） &amp; 页签栏 COUITabLayout</div>
+              <div class="h-10 px-3.5 rounded-full flex items-center gap-2" style="background:${fillThin};">
+                <span class="text-xs opacity-50">🔍</span>
+                <input type="text" value="${veEsc(oppoSearchVal)}" oninput="oppoSearchVal=this.value" placeholder="搜索组件、设置项或皮肤..." class="flex-1 bg-transparent text-xs outline-none" style="color:${txtPri};" />
+                ${oppoSearchVal ? `<button type="button" onclick="oppoSearchVal='';renderOppoComponents();" class="text-xs opacity-50 hover:opacity-100">✕</button>` : '<span class="text-xs opacity-45">🎙</span>'}
+              </div>
+              <div class="flex items-center gap-6 border-b pb-2 pt-1" style="border-color:${dividerCol};">
+                ${['UIKit', 'MotionKit', 'NearxKit', '自定义'].map((t, i) => `
+                  <button type="button" onclick="oppoTabIdx=${i};renderOppoComponents();" class="relative text-xs font-medium pb-1 transition" style="color:${oppoTabIdx===i ? txtPri : txtSec};">
+                    ${t}
+                    ${oppoTabIdx===i ? `<span class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-6 h-0.5 rounded-full" style="background:${brandPri};"></span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 底部导航栏 -->
+            <div class="rounded-2xl p-4 space-y-2.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="text-[11px] font-semibold opacity-60">底部导航栏 COUINavigationBar（可点击切换 · 含红点徽标）</div>
+              <div class="rounded-2xl px-2 py-2 grid grid-cols-4 gap-1" style="background:${barBg};border:1px solid ${cardBorder};">
+                ${[['⌨️','键盘',0],['🎨','皮肤',3],['😀','表情',0],['⚙️','设置',1]].map(([ico,lb,dot], i) => `
+                  <button type="button" onclick="oppoBottomNavIdx=${i};renderOppoComponents();" class="relative flex flex-col items-center py-1 rounded-xl transition" style="color:${oppoBottomNavIdx===i ? brandPri : txtSec};">
+                    <span class="text-base leading-none">${ico}</span>
+                    <span class="text-[10px] mt-1 font-medium">${lb}</span>
+                    ${dot > 0 ? `<span class="absolute top-0.5 right-6 min-w-[14px] h-[14px] px-1 rounded-full text-[9px] font-bold text-white flex items-center justify-center" style="background:${brandRed};">${dot > 1 ? dot : ''}</span>` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 工具栏 -->
+            <div class="rounded-2xl p-4 space-y-2.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="text-[11px] font-semibold opacity-60">底部工具栏 COUIToolbar（编辑态 / 悬浮工具栏）</div>
+              <div class="rounded-2xl px-4 py-2.5 flex items-center justify-around" style="background:${barBg};border:1px solid ${cardBorder};">
+                ${[['📤','分享'],['⭐','收藏'],['📌','置顶'],['🗑️','删除']].map(([ico,lb]) => `
+                  <button type="button" onclick="showToast('点击工具栏：${lb}')" class="flex flex-col items-center gap-1 hover:opacity-80 transition">
+                    <span class="text-sm">${ico}</span>
+                    <span class="text-[10px]" style="color:${lb==='删除'?brandErr:txtPri};">${lb}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 2. 弹出层 POPUPS ====================
+      if (show('popups')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">2. 弹出层 Popups（弹窗 · 底部面板 · 更多菜单 · 导航抽屉 · 滚轮选择器）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">对齐 COUIDemo「弹出层」5 类核心组件 · AlertDialog 24dp 圆角 / BottomSheet 28dp 顶角</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Popups</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- 弹窗 AlertDialog -->
+            <div class="rounded-[24px] p-5 flex flex-col justify-between space-y-4 shadow-lg" style="background:${surfaceBg};border:1px solid ${cardBorder};">
+              <div class="space-y-1.5 text-center">
+                <div class="text-[17px] font-semibold">恢复默认键盘设置？</div>
+                <div class="text-[13px]" style="color:${txtSec};">恢复后您的自定义皮肤与快捷短语将保留。</div>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="showToast('已取消')" class="h-11 rounded-full text-sm font-medium" style="background:${fillSolid};color:${txtPri};">取消</button>
+                <button type="button" onclick="showToast('已确认')" class="h-11 rounded-full text-sm font-medium text-white" style="background:${brandPri};">恢复默认</button>
+              </div>
+            </div>
+
+            <!-- 底部面板 BottomSheet + 滚轮选择器 Picker -->
+            <div class="rounded-t-[28px] rounded-b-2xl p-4 space-y-3 shadow-lg" style="background:${surfaceBg};border:1px solid ${cardBorder};">
+              <div class="w-9 h-1 rounded-full mx-auto opacity-25 bg-current"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium opacity-60">取消</span>
+                <span class="text-sm font-semibold">时间选择器 Picker</span>
+                <span class="text-xs font-semibold" style="color:${brandPri};">确定</span>
+              </div>
+              <div class="rounded-xl py-2 px-3 space-y-1 text-center font-mono">
+                <div class="text-xs opacity-35">13 &nbsp;&nbsp;:&nbsp;&nbsp; 29</div>
+                <div class="text-base font-semibold py-1 rounded-lg" style="background:${fillThin};color:${brandPri};">14 &nbsp;&nbsp;:&nbsp;&nbsp; 30</div>
+                <div class="text-xs opacity-35">15 &nbsp;&nbsp;:&nbsp;&nbsp; 31</div>
+              </div>
+            </div>
+
+            <!-- 更多菜单 PopupMenu + 导航抽屉 -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl p-2 shadow-lg space-y-0.5" style="background:${surfaceBg};border:1px solid ${cardBorder};">
+                <div class="px-2.5 py-1 text-[10px] font-semibold opacity-50">更多菜单 Menu</div>
+                ${[['📋','复制词条'],['📌','固定置顶'],['✏️','批量编辑'],['🗑️','清空记录']].map(([ic,tx]) => `
+                  <button type="button" onclick="showToast('${tx}')" class="w-full px-2.5 py-1.5 rounded-lg text-left text-xs flex items-center gap-2 hover:bg-black/5 transition" style="color:${tx==='清空记录'?brandErr:txtPri};">
+                    <span>${ic}</span><span>${tx}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="rounded-2xl p-2.5 shadow-lg space-y-1.5" style="background:${surfaceBg};border:1px solid ${cardBorder};">
+                <div class="text-[10px] font-semibold opacity-50 px-1">导航抽屉 Drawer</div>
+                ${[['全部词库', true],['快捷短语', false],['云同步', false],['回收站', false]].map(([tx,on]) => `
+                  <div class="px-2.5 py-1.5 rounded-lg text-xs font-medium" style="background:${on?brandSec:'transparent'};color:${on?brandPri:txtPri};">${tx}</div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 3. 列表与列表控件 LISTS ====================
+      if (show('lists')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">3. 列表与列表控件 Lists（卡片列表 · 控件组合 · 折叠展开 · 推荐卡片 · 列表索引 · 左滑删除）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">卡片圆角 16dp (coui_round_corner_l) · 分割线 0.5dp (couiColorDivider)</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Lists</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- 卡片列表 + 控件组合 -->
+            <div class="rounded-2xl overflow-hidden" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="px-4 pt-3 pb-1 text-[11px] font-medium" style="color:${txtSec};">页眉标题 · 列表控件组合</div>
+              <div class="px-4 py-2.5 flex items-center justify-between">
+                <div><div class="text-sm font-medium">按键振动反馈</div><div class="text-[11px]" style="color:${txtSec};">线性马达细腻触感</div></div>
+                <button type="button" onclick="oppoSwitchOn=!oppoSwitchOn;renderOppoComponents();" class="w-11 h-6 rounded-full p-0.5 flex items-center transition" style="background:${oppoSwitchOn?brandPri:ctrlTrack};justify-content:${oppoSwitchOn?'flex-end':'flex-start'};"><span class="w-5 h-5 rounded-full bg-white shadow"></span></button>
+              </div>
+              <div class="mx-4" style="height:0.5px;background:${dividerCol};"></div>
+              <div class="px-4 py-2.5 flex items-center justify-between">
+                <div class="text-sm font-medium">双拼方案</div>
+                <span class="text-xs" style="color:${txtSec};">搜狗双拼 ›</span>
+              </div>
+            </div>
+
+            <!-- 折叠展开 Expandable + 左滑删除 -->
+            <div class="space-y-3">
+              <div class="rounded-2xl overflow-hidden" style="background:${cardBg};border:1px solid ${cardBorder};">
+                <button type="button" onclick="oppoExpandOpen=!oppoExpandOpen;renderOppoComponents();" class="w-full px-4 py-3 flex items-center justify-between text-left">
+                  <span class="text-sm font-medium">折叠展开列表 Expandable</span>
+                  <span class="text-xs opacity-60">${oppoExpandOpen ? '▲' : '▼'}</span>
                 </button>
+                ${oppoExpandOpen ? `<div class="px-4 pb-3 space-y-1.5 text-xs" style="color:${txtSec};border-top:0.5px solid ${dividerCol};padding-top:10px;"><div>• 智能模糊音校正</div><div>• 长按候选词删除自造词</div></div>` : ''}
+              </div>
+              <div class="rounded-2xl overflow-hidden flex items-stretch" style="background:${cardBg};border:1px solid ${cardBorder};">
+                <div class="flex-1 px-4 py-2.5 text-xs flex items-center justify-between">
+                  <span>左滑删除列表项</span><span class="opacity-45">← 滑动</span>
+                </div>
+                <button type="button" onclick="showToast('已删除该条记录')" class="px-4 text-xs font-medium text-white" style="background:${brandErr};">删除</button>
+              </div>
+            </div>
+
+            <!-- 底部推荐卡片 + 列表索引 -->
+            <div class="flex gap-3">
+              <div class="flex-1 rounded-2xl p-4 flex flex-col justify-between space-y-2.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+                <div class="text-[11px] font-medium" style="color:${txtSec};">底部相关推荐卡片</div>
+                <div class="space-y-1.5">
+                  <div class="text-xs font-medium" style="color:${brandPri};">→ 键盘高度与按键音调节</div>
+                  <div class="text-xs font-medium" style="color:${brandPri};">→ 开启剪贴板云同步</div>
+                  <div class="text-xs font-medium" style="color:${brandPri};">→ 隐私与安全输入保护</div>
+                </div>
+              </div>
+              <div class="w-7 rounded-full py-2 flex flex-col items-center justify-between text-[9px] font-mono" style="background:${cardBg};border:1px solid ${cardBorder};color:${txtSec};">
+                <span style="color:${brandPri};font-weight:700;">A</span><span>B</span><span>C</span><span>D</span><span>·</span><span>Z</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 4. 操作控件 CONTROLS ====================
+      if (show('controls')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">4. 操作控件 Controls（按钮 · 开关 · 多选 · 单选 · 分段 · 纸片 · 步进器 · 输入框 · 滑块）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">全部支持真实交互，采用 COUI 17.0.8 官方语义色与圆角</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Controls</span>
+          </div>
+          <!-- Buttons -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="showToast('Primary')" class="h-10 px-5 rounded-full text-xs font-medium text-white active:scale-95 transition" style="background:${brandPri};">主要按钮</button>
+            <button type="button" onclick="showToast('Secondary')" class="h-10 px-5 rounded-full text-xs font-medium active:scale-95 transition" style="background:${brandSec};color:${brandPri};">主题次按钮</button>
+            <button type="button" onclick="showToast('Neutral')" class="h-10 px-5 rounded-full text-xs font-medium active:scale-95 transition" style="background:${fillSolid};color:${txtPri};">中性次按钮</button>
+            <button type="button" onclick="showToast('Error')" class="h-10 px-5 rounded-full text-xs font-medium text-white active:scale-95 transition" style="background:${brandErr};">警示按钮</button>
+            <button type="button" onclick="showToast('Borderless')" class="h-10 px-4 rounded-full text-xs font-medium hover:bg-black/5 transition" style="color:${brandPri};">文字按钮</button>
+            <button type="button" disabled class="h-10 px-5 rounded-full text-xs font-medium cursor-not-allowed" style="background:${brandPri};opacity:0.30;color:#FFFFFF;">禁用态</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- CheckBox / Radio / Stepper -->
+            <div class="rounded-2xl p-4 space-y-3.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="oppoCheckA=!oppoCheckA;renderOppoComponents();" class="inline-flex items-center gap-1.5 text-xs">
+                  <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-[11px] font-bold" style="background:${oppoCheckA?brandPri:'transparent'};border:2px solid ${oppoCheckA?brandPri:ctrlTrack};">${oppoCheckA?'✓':''}</span><span>多选</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 text-xs">
+                  <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-[11px] font-bold" style="background:${brandPri};">—</span><span>半选</span>
+                </span>
+                ${['单选1','单选2'].map((lb,i) => `
+                  <button type="button" onclick="oppoRadioIdx=${i};renderOppoComponents();" class="inline-flex items-center gap-1.5 text-xs">
+                    <span class="w-5 h-5 rounded-full" style="border:${oppoRadioIdx===i?'6px solid '+brandPri:'2px solid '+ctrlTrack};background:${oppoRadioIdx===i?'#FFF':'transparent'};"></span><span>${lb}</span>
+                  </button>
+                `).join('')}
               </div>
               <div style="height:0.5px;background:${dividerCol};"></div>
-              <!-- CheckBox & Radio -->
-              <div class="flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                  <button type="button" onclick="oppoCheckA=!oppoCheckA;renderOppoComponents();" class="inline-flex items-center gap-2 text-xs">
-                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-[11px] font-bold transition" style="background:${oppoCheckA ? brandPri : 'transparent'};border:2px solid ${oppoCheckA ? brandPri : ctrlTrack};">${oppoCheckA ? '✓' : ''}</span>
-                    <span>多选框 A</span>
-                  </button>
-                  <button type="button" onclick="oppoCheckB=!oppoCheckB;renderOppoComponents();" class="inline-flex items-center gap-2 text-xs">
-                    <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-[11px] font-bold transition" style="background:${oppoCheckB ? brandPri : 'transparent'};border:2px solid ${oppoCheckB ? brandPri : ctrlTrack};">${oppoCheckB ? '✓' : ''}</span>
-                    <span>多选框 B</span>
-                  </button>
-                </div>
-                <div class="flex items-center gap-4">
-                  ${['选项一', '选项二'].map((lb, i) => `
-                    <button type="button" onclick="oppoRadioIdx=${i};renderOppoComponents();" class="inline-flex items-center gap-2 text-xs">
-                      <span class="w-5 h-5 rounded-full flex items-center justify-center transition" style="border:${oppoRadioIdx===i ? '6px solid '+brandPri : '2px solid '+ctrlTrack};background:${oppoRadioIdx===i ? '#FFFFFF' : 'transparent'};"></span>
-                      <span>${lb}</span>
-                    </button>
-                  `).join('')}
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium">步进器 Stepper</span>
+                <div class="inline-flex items-center rounded-full p-0.5" style="background:${fillThin};">
+                  <button type="button" onclick="oppoStepperVal=Math.max(0,oppoStepperVal-1);renderOppoComponents();" class="w-7 h-7 rounded-full flex items-center justify-center font-bold hover:bg-black/10">−</button>
+                  <span class="w-9 text-center font-mono text-xs font-semibold">${oppoStepperVal}</span>
+                  <button type="button" onclick="oppoStepperVal=Math.min(99,oppoStepperVal+1);renderOppoComponents();" class="w-7 h-7 rounded-full flex items-center justify-center font-bold hover:bg-black/10">+</button>
                 </div>
               </div>
             </div>
 
             <!-- Segmented + Slider -->
-            <div class="rounded-2xl p-4 space-y-4" style="background:${cardBg};border:1px solid ${cardBorder};">
-              <div class="flex items-center justify-between gap-3 flex-wrap">
-                <div class="text-xs font-semibold">COUISegmentedControl</div>
-                <div class="inline-flex p-1 rounded-full" style="background:${fillThin};">
-                  ${['标准模式', '单手模式', '悬浮模式'].map((lb, idx) => `
-                    <button type="button" onclick="oppoSegIdx=${idx};renderOppoComponents();" class="px-3.5 py-1 rounded-full text-xs font-medium transition" style="background:${oppoSegIdx === idx ? (isDark ? '#3A3A3D' : '#FFFFFF') : 'transparent'};color:${oppoSegIdx === idx ? txtPri : txtSec};box-shadow:${oppoSegIdx === idx ? '0 1px 3px rgba(0,0,0,0.12)' : 'none'};">
-                      ${lb}
-                    </button>
-                  `).join('')}
-                </div>
+            <div class="rounded-2xl p-4 space-y-3.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="inline-flex p-1 rounded-full w-full justify-between" style="background:${fillThin};">
+                ${['标准','单手','悬浮'].map((lb, idx) => `
+                  <button type="button" onclick="oppoSegIdx=${idx};renderOppoComponents();" class="flex-1 py-1 rounded-full text-xs font-medium transition" style="background:${oppoSegIdx===idx?(isDark?'#3A3A3D':'#FFFFFF'):'transparent'};color:${oppoSegIdx===idx?txtPri:txtSec};">${lb}</button>
+                `).join('')}
               </div>
-              <div style="height:0.5px;background:${dividerCol};"></div>
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                  <span class="font-semibold">COUISlider 滑块进度条</span>
-                  <span class="font-mono font-semibold" style="color:${brandPri};">${oppoSliderVal}%</span>
-                </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs"><span>滑块 Slider</span><span class="font-mono font-semibold" style="color:${brandPri};">${oppoSliderVal}%</span></div>
                 <input type="range" min="0" max="100" value="${oppoSliderVal}" oninput="oppoSliderVal=Number(this.value);renderOppoComponents();" class="w-full accent-[#0080FF] cursor-pointer" />
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- 3. 搜索栏、输入框、Tab 与 Chip 标签 -->
-        <div class="oppo-kb-panel space-y-4">
-          <div>
-            <div class="text-sm font-semibold">3. 导航、输入与标签（COUISearchBar · COUIEditText · COUITabLayout · COUIChip）</div>
-            <div class="text-[11px] opacity-65 mt-0.5">SearchBar 高度 40dp (coui_search_bar_background_size) · FillThin 底色 · Chip 支持多选切换</div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- EditText + Chips -->
             <div class="rounded-2xl p-4 space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
-              <!-- SearchBar -->
-              <div class="h-10 px-3.5 rounded-full flex items-center gap-2" style="background:${fillThin};">
-                <span class="text-xs opacity-50">🔍</span>
-                <input type="text" value="${veEsc(oppoSearchVal)}" oninput="oppoSearchVal=this.value" placeholder="COUISearchBar 搜索设置项或组件..." class="flex-1 bg-transparent text-xs outline-none" style="color:${txtPri};" />
-                ${oppoSearchVal ? `<button type="button" onclick="oppoSearchVal='';renderOppoComponents();" class="text-xs opacity-50 hover:opacity-100">✕</button>` : ''}
-              </div>
-              <!-- EditText Standard + Error -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <input type="text" value="OPPO Sans 4.0 输入框" class="h-10 px-3.5 rounded-xl text-xs outline-none" style="background:${fillThin};border:1.5px solid ${brandPri};color:${txtPri};" />
-                <div>
-                  <input type="text" value="格式错误校验态" class="w-full h-10 px-3.5 rounded-xl text-xs outline-none" style="background:${fillThin};border:1.5px solid ${brandErr};color:${txtPri};" />
-                  <div class="text-[10px] mt-1 pl-1" style="color:${brandErr};">请输入有效的输入法配置</div>
+              <div class="flex items-center gap-2">
+                <div class="flex-1 h-9 px-3 rounded-xl flex items-center justify-between" style="background:${fillThin};border:1.5px solid ${brandPri};">
+                  <input type="${oppoPwdVisible?'text':'password'}" value="ColorOS17" class="w-full bg-transparent text-xs outline-none" style="color:${txtPri};" />
+                  <button type="button" onclick="oppoPwdVisible=!oppoPwdVisible;renderOppoComponents();" class="text-xs opacity-60 ml-1">${oppoPwdVisible?'🙈':'👁'}</button>
                 </div>
+                <input type="text" value="错误态" class="w-24 h-9 px-2.5 rounded-xl text-xs outline-none" style="background:${fillThin};border:1.5px solid ${brandErr};color:${brandErr};" />
               </div>
-            </div>
-
-            <!-- TabLayout + Chips -->
-            <div class="rounded-2xl p-4 space-y-4" style="background:${cardBg};border:1px solid ${cardBorder};">
-              <div class="flex items-center gap-6 border-b pb-2" style="border-color:${dividerCol};">
-                ${['推荐皮肤', '字体商店', '表情包', '剪贴板'].map((t, i) => `
-                  <button type="button" onclick="oppoTabIdx=${i};renderOppoComponents();" class="relative text-xs font-medium pb-1 transition" style="color:${oppoTabIdx===i ? txtPri : txtSec};">
-                    ${t}
-                    ${oppoTabIdx===i ? `<span class="absolute left-1/2 -translate-x-1/2 -bottom-2 w-5 h-0.5 rounded-full" style="background:${brandPri};"></span>` : ''}
-                  </button>
-                `).join('')}
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                ${['智能纠错', '按键音', '线性马达', '云联想', 'AI 帮写'].map((ch, i) => {
+              <div class="flex flex-wrap gap-1.5">
+                ${['智能纠错','按键音','云联想','AI帮写'].map((ch, i) => {
                   const on = oppoChipSel.has(i);
-                  return `<button type="button" onclick="oppoChipSel.has(${i})?oppoChipSel.delete(${i}):oppoChipSel.add(${i});renderOppoComponents();" class="h-8 px-3.5 rounded-full text-xs font-medium transition" style="background:${on ? brandSec : fillThin};color:${on ? brandPri : txtPri};border:1px solid ${on ? brandPri : 'transparent'};">${on ? '✓ ' : ''}${ch}</button>`;
+                  return `<button type="button" onclick="oppoChipSel.has(${i})?oppoChipSel.delete(${i}):oppoChipSel.add(${i});renderOppoComponents();" class="h-7 px-3 rounded-full text-[11px] font-medium transition" style="background:${on?brandSec:fillThin};color:${on?brandPri:txtPri};border:1px solid ${on?brandPri:'transparent'};">${on?'✓ ':''}${ch}</button>`;
                 }).join('')}
               </div>
             </div>
           </div>
-        </div>
+        </div>`;
 
-        <!-- 4. 列表卡片、弹窗与底部面板 -->
-        <div class="oppo-kb-panel space-y-4">
-          <div>
-            <div class="text-sm font-semibold">4. 容器、弹窗与反馈（COUIListCell · COUIAlertDialog · COUIBottomSheet · COUISnackBar）</div>
-            <div class="text-[11px] opacity-65 mt-0.5">列表卡片圆角 16dp · 弹窗圆角 24dp (按钮高度 50dp) · 底部面板顶角 28dp (coui_round_corner_xxxl)</div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <!-- ListCard -->
-            <div class="rounded-2xl overflow-hidden" style="background:${cardBg};border:1px solid ${cardBorder};">
-              <div class="px-4 py-3 flex items-center justify-between">
-                <div>
-                  <div class="text-[15px] font-medium">按键振动反馈</div>
-                  <div class="text-[12px]" style="color:${txtSec};">打字时提供细腻的线性马达触感</div>
-                </div>
-                <span class="text-sm opacity-45">›</span>
-              </div>
-              <div class="mx-4" style="height:0.5px;background:${dividerCol};"></div>
-              <div class="px-4 py-3 flex items-center justify-between">
-                <div>
-                  <div class="text-[15px] font-medium">双拼方案</div>
-                  <div class="text-[12px]" style="color:${txtSec};">搜狗双拼</div>
-                </div>
-                <span class="text-xs font-medium px-2 py-0.5 rounded-full" style="background:${brandSec};color:${brandPri};">已启用</span>
-              </div>
-            </div>
-
-            <!-- AlertDialog (24dp radius, 50dp buttons) -->
-            <div class="rounded-[24px] p-5 flex flex-col justify-between space-y-4 shadow-lg" style="background:${surfaceBg};border:1px solid ${cardBorder};">
-              <div class="space-y-1.5 text-center">
-                <div class="text-[18px] font-semibold">恢复默认键盘设置？</div>
-                <div class="text-[14px]" style="color:${txtSec};">恢复后您的自定义皮肤与快捷短语将保留。</div>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5 pt-1">
-                <button type="button" onclick="showToast('已取消')" class="h-[44px] rounded-full text-sm font-medium" style="background:${fillSolid};color:${txtPri};">取消</button>
-                <button type="button" onclick="showToast('已确认恢复')" class="h-[44px] rounded-full text-sm font-medium text-white" style="background:${brandPri};">恢复默认</button>
-              </div>
-            </div>
-
-            <!-- BottomSheet (28dp top radius) + SnackBar -->
-            <div class="flex flex-col justify-between gap-3">
-              <div class="rounded-t-[28px] rounded-b-xl p-4 space-y-3 shadow-lg" style="background:${surfaceBg};border:1px solid ${cardBorder};">
-                <div class="w-9 h-1 rounded-full mx-auto opacity-25 bg-current"></div>
-                <div class="flex items-center justify-between">
-                  <span class="text-sm font-semibold">COUIBottomSheet 底部面板</span>
-                  <span class="text-xs opacity-50">✕</span>
-                </div>
-                <div class="text-xs" style="color:${txtSec};">顶部圆角 28dp，支持手势拖拽与卡片列表嵌套。</div>
-              </div>
-              <div class="rounded-xl px-4 py-2.5 flex items-center justify-between text-xs shadow" style="background:${isDark ? '#333336' : '#1F2329'};color:#FFFFFF;">
-                <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:${brandOk};"></span>COUISnackBar · 词库已同步完成</span>
-                <button type="button" onclick="showToast('已撤销')" class="font-medium" style="color:#5C9DFF;">撤销</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. 输入法专属键盘按键与工具栏 -->
+      // ==================== 5. 提示控件 TIPS ====================
+      if (show('tips')) out += `
         <div class="oppo-kb-panel space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <div class="text-sm font-semibold">5. OS17 输入法专属按键与候选栏（Key/Letter · Key/Function · Key/Return · Toolbar/IconBtn · CandidateBar）</div>
+              <div class="text-sm font-semibold">5. 提示控件 Tips（气泡提示 · 底部提示 · 顶部/嵌入式提示 · 运营通知 · 吐司 · 红点 · 标签）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">对齐 COUIDemo「提示控件」全部 7 类反馈与徽标形态</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Tips</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- 顶部提示 + 运营通知 -->
+            <div class="space-y-2.5">
+              <div class="rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs" style="background:rgba(255,119,0,0.12);color:${brandWarn};">
+                <span>⚠️ 嵌入式顶部提示：当前处于离线输入模式</span><span class="opacity-60">✕</span>
+              </div>
+              <div class="rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2" style="background:${cardBg};border:1px solid ${cardBorder};">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold">✨ 运营通知：OS17 液态质感皮肤上线</div>
+                  <div class="text-[11px]" style="color:${txtSec};">一键体验通透毛玻璃按键高光</div>
+                </div>
+                <button type="button" onclick="showToast('前往体验')" class="h-7 px-3 rounded-full text-[11px] font-medium text-white shrink-0" style="background:${brandPri};">去开启</button>
+              </div>
+            </div>
+
+            <!-- 气泡提示 ToolTips + 底部提示 SnackBar -->
+            <div class="space-y-3">
+              <div class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs text-white shadow" style="background:${brandPri};">
+                <span>💡 气泡提示：长按空格可快速语音输入</span>
+                <span class="opacity-75">✕</span>
+              </div>
+              <div class="rounded-xl px-4 py-2.5 flex items-center justify-between text-xs shadow" style="background:${isDark?'#333336':'#1F2329'};color:#FFFFFF;">
+                <span>底部提示 SnackBar · 已删除 1 条剪贴板</span>
+                <button type="button" onclick="showToast('已撤销')" class="font-medium" style="color:#5C9DFF;">撤销</button>
+              </div>
+            </div>
+
+            <!-- Toast + 红点 + 标签 -->
+            <div class="rounded-2xl p-4 space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-3.5 py-1.5 rounded-full text-xs shadow-sm" style="background:${isDark?'#333336':'#1F2329'};color:#FFFFFF;">吐司 Toast · 已复制到剪贴板</span>
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background:${brandRed};" title="纯红点"></span>
+                  <span class="px-1.5 h-4 rounded-full text-[10px] font-bold text-white flex items-center" style="background:${brandRed};">9</span>
+                  <span class="px-1.5 h-4 rounded-full text-[10px] font-bold text-white flex items-center" style="background:${brandRed};">99+</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium" style="background:${brandSec};color:${brandPri};">推荐 Tag</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium" style="background:rgba(0,189,19,0.14);color:${brandOk};">已校验</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium" style="background:rgba(255,119,0,0.14);color:${brandWarn};">Beta</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-medium" style="background:rgba(219,56,44,0.14);color:${brandErr};">异常</span>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 6. 状态与流程 STATUS & FLOW ====================
+      if (show('status')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">6. 状态与流程 Status &amp; Flow（空白页 · 完成页 · 应用声明 · 应用更新 · 编辑流程）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">对齐 COUIDemo「状态与流程」5 类标准业务页面模板</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Status</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- 空白页 -->
+            <div class="rounded-2xl p-5 flex flex-col items-center justify-center text-center space-y-2" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="w-11 h-11 rounded-full flex items-center justify-center text-xl" style="background:${fillThin};">📭</div>
+              <div class="text-xs font-semibold">暂无剪贴板记录</div>
+              <div class="text-[11px]" style="color:${txtSec};">复制文本后将自动显示在此</div>
+              <button type="button" onclick="showToast('刷新空白页')" class="h-7 px-3.5 rounded-full text-[11px] font-medium mt-1" style="background:${fillSolid};color:${txtPri};">重新加载</button>
+            </div>
+            <!-- 完成页 -->
+            <div class="rounded-2xl p-5 flex flex-col items-center justify-center text-center space-y-2" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="w-11 h-11 rounded-full flex items-center justify-center text-lg text-white font-bold" style="background:${brandOk};">✓</div>
+              <div class="text-xs font-semibold">词库同步完成</div>
+              <div class="text-[11px]" style="color:${txtSec};">已安全备份 2,480 条词条</div>
+              <button type="button" onclick="showToast('完成')" class="h-7 px-4 rounded-full text-[11px] font-medium text-white mt-1" style="background:${brandPri};">完成</button>
+            </div>
+            <!-- 应用声明 -->
+            <div class="rounded-2xl p-4 flex flex-col justify-between space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="space-y-1">
+                <div class="text-xs font-semibold">应用隐私声明 Statement</div>
+                <div class="text-[11px] leading-relaxed" style="color:${txtSec};">使用云联想与语音输入前请阅读《隐私政策》与《用户协议》。</div>
+              </div>
+              <div class="space-y-2">
+                <button type="button" onclick="oppoPrivacyAgree=!oppoPrivacyAgree;renderOppoComponents();" class="flex items-center gap-1.5 text-[11px]">
+                  <span class="w-4 h-4 rounded flex items-center justify-center text-[10px] text-white" style="background:${oppoPrivacyAgree?brandPri:'transparent'};border:1.5px solid ${oppoPrivacyAgree?brandPri:ctrlTrack};">${oppoPrivacyAgree?'✓':''}</span>
+                  <span>我已阅读并同意</span>
+                </button>
+                <button type="button" onclick="showToast('已同意声明')" class="w-full h-8 rounded-full text-xs font-medium text-white" style="background:${brandPri};opacity:${oppoPrivacyAgree?1:0.35};">同意并继续</button>
+              </div>
+            </div>
+            <!-- 应用更新 + 编辑流程 -->
+            <div class="rounded-2xl p-4 flex flex-col justify-between space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between"><span class="text-xs font-semibold">发现新版本</span><span class="px-1.5 py-0.5 rounded font-mono text-[10px]" style="background:${brandSec};color:${brandPri};">v17.0.8</span></div>
+                <div class="text-[11px]" style="color:${txtSec};">• 新增 OS17 液态毛玻璃主题<br>• 优化 26 键打字响应延迟</div>
+              </div>
+              <div class="flex items-center justify-between pt-2" style="border-top:0.5px solid ${dividerCol};">
+                <span class="text-[11px]" style="color:${txtSec};">编辑流程：已选 2 项</span>
+                <button type="button" onclick="showToast('开始更新')" class="h-7 px-3 rounded-full text-[11px] font-medium text-white" style="background:${brandPri};">立即更新</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 7. 加载 LOADING ====================
+      if (show('loading')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">7. 加载 Loading（加载指示 · 进度条 · 下载组件 · 标题栏加载 · 骨架屏）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">对齐 COUIDemo「加载」全部 5 类组件 · 点击下载按钮可循环体验状态切换</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Loading</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- 加载指示 + 标题栏加载 -->
+            <div class="rounded-2xl p-4 flex items-center justify-around" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="flex flex-col items-center gap-2">
+                <span class="w-7 h-7 rounded-full border-2 border-t-transparent animate-spin" style="border-color:${brandPri};border-top-color:transparent;"></span>
+                <span class="text-[11px]" style="color:${txtSec};">正在加载…</span>
+              </div>
+              <div class="h-10 w-px" style="background:${dividerCol};"></div>
+              <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl" style="background:${fillThin};">
+                <span class="w-3.5 h-3.5 rounded-full border-2 border-t-transparent animate-spin" style="border-color:${brandPri};border-top-color:transparent;"></span>
+                <span class="text-xs font-medium">标题栏加载中</span>
+              </div>
+            </div>
+            <!-- 进度条 + 可交互下载组件 -->
+            <div class="rounded-2xl p-4 space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-[11px]"><span>语音离线包进度</span><span class="font-mono" style="color:${brandPri};">65%</span></div>
+                <div class="h-1.5 rounded-full overflow-hidden" style="background:${ctrlTrack};"><div class="h-full rounded-full" style="width:65%;background:${brandPri};"></div></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs">下载组件（点击切换状态）</span>
+                <button type="button" onclick="oppoDownloadState=(oppoDownloadState+1)%4;renderOppoComponents();" class="h-8 px-4 rounded-full text-xs font-medium transition" style="background:${oppoDownloadState===1?brandSec:brandPri};color:${oppoDownloadState===1?brandPri:'#FFFFFF'};">
+                  ${dlLabels[oppoDownloadState]}
+                </button>
+              </div>
+            </div>
+            <!-- 骨架屏 -->
+            <div class="rounded-2xl p-4 space-y-2.5 animate-pulse" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl" style="background:${fillThin};"></div>
+                <div class="flex-1 space-y-1.5">
+                  <div class="h-3 w-2/3 rounded" style="background:${fillThin};"></div>
+                  <div class="h-2.5 w-1/2 rounded" style="background:${fillThin};"></div>
+                </div>
+              </div>
+              <div class="h-2.5 w-full rounded" style="background:${fillThin};"></div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 8. 其他与响应式 UI ====================
+      if (show('other')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">8. 其他与响应式 UI（悬浮按钮 FAB · 密码键盘 · 响应式栅格 · Banner · 模糊质感）</div>
+              <div class="text-[11px] opacity-65 mt-0.5">对齐 COUIDemo「其他」与「响应式UI」核心布局与场景组件</div>
+            </div>
+            <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/10">UIKit · Responsive</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- FAB 悬浮按钮 -->
+            <div class="rounded-2xl p-4 flex items-center justify-around" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <button type="button" onclick="showToast('点击悬浮按钮 FAB')" class="w-12 h-12 rounded-full text-white text-xl font-light shadow-lg flex items-center justify-center active:scale-95 transition" style="background:${brandPri};">＋</button>
+              <button type="button" onclick="showToast('点击扩展 FAB')" class="h-11 px-4 rounded-full text-white text-xs font-medium shadow-lg flex items-center gap-1.5 active:scale-95 transition" style="background:${brandPri};"><span>＋</span><span>新建快捷短语</span></button>
+            </div>
+            <!-- 安全密码键盘 -->
+            <div class="rounded-2xl p-3 space-y-1.5" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="text-[10px] text-center opacity-60">🔒 COUI 安全数字键盘</div>
+              <div class="grid grid-cols-3 gap-1.5 text-center font-mono text-xs font-semibold">
+                ${['1','2','3','4','5','6','7','8','9','·','0','⌫'].map(n => `<button type="button" onclick="showToast('按键 ${n}')" class="h-7 rounded-lg active:scale-95 transition" style="background:${fillThin};">${n}</button>`).join('')}
+              </div>
+            </div>
+            <!-- 响应式栅格 & Banner -->
+            <div class="rounded-2xl p-4 space-y-3" style="background:${cardBg};border:1px solid ${cardBorder};">
+              <div class="rounded-xl p-3 text-white flex items-center justify-between" style="background:linear-gradient(135deg,#0080FF,#5A47FF);">
+                <div><div class="text-xs font-semibold">响应式 Banner</div><div class="text-[10px] opacity-80">适配直板 / 折叠屏 / 平板断点</div></div>
+                <span class="text-[10px] font-mono bg-white/20 px-2 py-0.5 rounded-full">1 / 3</span>
+              </div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${[1,2,3,4,5,6].map(i => `<div class="h-5 rounded text-[9px] font-mono flex items-center justify-center" style="background:${brandSec};color:${brandPri};">C${i}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      // ==================== 9. OS17 输入法专属组件 ====================
+      if (show('ime')) out += `
+        <div class="oppo-kb-panel space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <div class="text-sm font-semibold">9. OS17 输入法专属组件（Key/Letter · Key/Function · Key/Return · Toolbar/IconBtn · CandidateBar）</div>
               <div class="text-[11px] opacity-65 mt-0.5">圆角 8dp · 支持无质感/有质感双材质实时切换</div>
             </div>
             <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-black/10">${isGlass ? '有质感 Glass' : '无质感 Flat'} · ${isDark ? 'Dark' : 'Light'}</span>
@@ -4720,7 +5039,7 @@
                 <span>${ch}</span><span class="oppo-key-badge">${i+1}</span>
               </div>
             `).join('')}
-            <div class="oppo-key w-10 h-11 text-[17px]" style="background:${kLetterPress};color:${txtPri};${glassHighlight}" title="字母键按压态"><span>Q</span><span class="oppo-key-badge">压</span></div>
+            <div class="oppo-key w-10 h-11 text-[17px]" style="background:${kLetterPress};color:${txtPri};${glassHighlight}"><span>Q</span><span class="oppo-key-badge">压</span></div>
             <div class="w-px h-8 bg-current opacity-15 mx-1"></div>
             <div class="oppo-key w-12 h-11 text-[16px]" style="background:${kFuncBg};color:${txtPri};${glassHighlight}">符</div>
             <div class="oppo-key w-12 h-11 text-[16px]" style="background:${kFuncPress};color:${txtPri};${glassHighlight}">按压</div>
@@ -4733,15 +5052,13 @@
           </div>
           <div class="rounded-xl px-4 h-11 flex items-center justify-between" style="background:${cardBg};border:1px solid ${cardBorder};">
             <div class="flex items-center gap-5 text-[16px]">
-              <span class="font-medium" style="color:${brandPri};">你好</span>
-              <span>你号</span>
-              <span>拟好</span>
-              <span>尼好</span>
+              <span class="font-medium" style="color:${brandPri};">你好</span><span>你号</span><span>拟好</span><span>尼好</span>
             </div>
             <span class="text-xs opacity-50">⌄</span>
           </div>
-        </div>
-      `;
+        </div>`;
+
+      stage.innerHTML = out;
     }
 
     function switchBrand(brand, subPage = null, updateHash = true) {
