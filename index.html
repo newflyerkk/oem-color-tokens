@@ -3522,13 +3522,6 @@
       veUpdateProgress('honor_icon');
     }
 
-    liveData = buildDefaultData();
-    renderTabs();
-    renderAllTables();
-    renderUnused();
-    renderTypography();
-    renderIcons();
-    selectTab('primary', false);
 
     // ==================== OPPO OS17 DESIGN SYSTEM MODULE ====================
     let activeBrand = 'honor';
@@ -4575,6 +4568,13 @@
     window.addEventListener('scroll', () => updateStickyThead(false), { passive: true });
     window.addEventListener('resize', () => { syncFixedTopSpacer(); updateStickyThead(true); }, { passive: true });
 
+    liveData = buildDefaultData();
+    renderTabs();
+    renderAllTables();
+    renderUnused();
+    renderTypography();
+    renderIcons();
+    selectTab('primary', false);
     applyHashRoute(window.location.hash);
     window.addEventListener('hashchange', () => {
       applyHashRoute(window.location.hash);
