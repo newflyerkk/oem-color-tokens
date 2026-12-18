@@ -1040,6 +1040,22 @@
       border-color: currentColor;
     }
 
+
+    /* Sticky Table Header Dock (works cleanly even with horizontal overflow-x-auto) */
+    .sticky-thead-dock {
+      position: fixed;
+      z-index: 75;
+      display: none;
+      overflow: hidden;
+      background: #F4F5F7;
+      border-bottom: 1px solid #E5E7EB;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+    .sticky-thead-dock table {
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased px-5 md:px-6 pb-8 pt-0">
@@ -1150,6 +1166,7 @@
   </div>
 
   <!-- Spacer synced to Fixed Header + Tab height -->
+  <div id="stickyTheadDock" class="sticky-thead-dock"></div>
   <div id="fixedTopSpacer" style="height: 152px;"></div>
 
   <div class="max-w-[1560px] mx-auto space-y-8">
@@ -2235,7 +2252,7 @@
         history.replaceState(null, '', '#' + page);
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
-      requestAnimationFrame(syncFixedTopSpacer);
+      requestAnimationFrame(() => { syncFixedTopSpacer(); updateStickyThead(true); });
     }
 
     const tabs = [
@@ -4443,7 +4460,7 @@
         history.replaceState(null, '', page === 'color' ? '#oppo' : '#oppo-' + page);
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
-      requestAnimationFrame(syncFixedTopSpacer);
+      requestAnimationFrame(() => { syncFixedTopSpacer(); updateStickyThead(true); });
     }
 
     function applyHashRoute(rawHash) {
@@ -4461,12 +4478,109 @@
       }
     }
 
+
+    // ==================== STICKY TABLE HEADER DOCK ====================
+    let _stickyActiveTable = null;
+    let _stickyActiveWrap = null;
+    let _stickyBoundWraps = new WeakSet();
+
+    function syncStickyTheadScroll() {
+      const dock = document.getElementById('stickyTheadDock');
+      if (dock && _stickyActiveWrap && dock.style.display === 'block') {
+        dock.scrollLeft = _stickyActiveWrap.scrollLeft;
+      }
+    }
+
+    function updateStickyThead(forceRebuild = false) {
+      const dock = document.getElementById('stickyTheadDock');
+      if (!dock) return;
+      const topOffset = getFixedTopHeight();
+      let scopeEl = null;
+      if (activeBrand === 'honor' && activePage === 'color') {
+        scopeEl = document.getElementById('page-color');
+      } else if (activeBrand === 'oppo' && activeOppoPage === 'color') {
+        scopeEl = document.getElementById('oppo-page-color');
+      }
+      if (!scopeEl) {
+        dock.style.display = 'none';
+        _stickyActiveTable = null;
+        _stickyActiveWrap = null;
+        return;
+      }
+
+      const tables = scopeEl.querySelectorAll('table');
+      let hitTable = null;
+      let hitWrap = null;
+      for (const tbl of tables) {
+        const thead = tbl.querySelector('thead');
+        if (!thead) continue;
+        const tblRect = tbl.getBoundingClientRect();
+        const thRect = thead.getBoundingClientRect();
+        if (thRect.height === 0 || tblRect.width === 0) continue;
+        if (thRect.top < topOffset && tblRect.bottom > topOffset + thRect.height + 24) {
+          hitTable = tbl;
+          hitWrap = tbl.closest('.overflow-x-auto') || tbl.parentElement;
+          break;
+        }
+      }
+
+      if (!hitTable || !hitWrap) {
+        dock.style.display = 'none';
+        _stickyActiveTable = null;
+        _stickyActiveWrap = null;
+        return;
+      }
+
+      const wrapRect = hitWrap.getBoundingClientRect();
+      dock.style.top = topOffset + 'px';
+      dock.style.left = wrapRect.left + 'px';
+      dock.style.width = wrapRect.width + 'px';
+      dock.style.display = 'block';
+
+      if (!_stickyBoundWraps.has(hitWrap)) {
+        _stickyBoundWraps.add(hitWrap);
+        hitWrap.addEventListener('scroll', syncStickyTheadScroll, { passive: true });
+      }
+
+      if (forceRebuild || _stickyActiveTable !== hitTable) {
+        _stickyActiveTable = hitTable;
+        _stickyActiveWrap = hitWrap;
+        const liveThead = hitTable.querySelector('thead');
+        const liveThs = liveThead.querySelectorAll('th');
+        const cloneThead = liveThead.cloneNode(true);
+        const cloneThs = cloneThead.querySelectorAll('th');
+        liveThs.forEach((th, idx) => {
+          if (cloneThs[idx]) {
+            const w = th.getBoundingClientRect().width;
+            cloneThs[idx].style.width = w + 'px';
+            cloneThs[idx].style.minWidth = w + 'px';
+            cloneThs[idx].style.maxWidth = w + 'px';
+            cloneThs[idx].style.boxSizing = 'border-box';
+          }
+        });
+        const tblClone = document.createElement('table');
+        tblClone.className = hitTable.className;
+        const totalW = hitTable.getBoundingClientRect().width;
+        tblClone.style.width = totalW + 'px';
+        tblClone.style.minWidth = totalW + 'px';
+        tblClone.appendChild(cloneThead);
+        dock.innerHTML = '';
+        dock.appendChild(tblClone);
+        const firstTr = liveThead.querySelector('tr');
+        dock.style.background = firstTr && firstTr.className.includes('bg-[#181C24]') ? '#181C24' : '#F4F5F7';
+      }
+      dock.scrollLeft = hitWrap.scrollLeft;
+    }
+
+    window.addEventListener('scroll', () => updateStickyThead(false), { passive: true });
+    window.addEventListener('resize', () => { syncFixedTopSpacer(); updateStickyThead(true); }, { passive: true });
+
     applyHashRoute(window.location.hash);
     window.addEventListener('hashchange', () => {
       applyHashRoute(window.location.hash);
     });
     syncFixedTopSpacer();
-    requestAnimationFrame(syncFixedTopSpacer);
+    requestAnimationFrame(() => { syncFixedTopSpacer(); updateStickyThead(true); });
   </script>
 </body>
 </html>
