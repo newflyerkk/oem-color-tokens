@@ -6,6 +6,17 @@
   <title>SkmpColors 新 OEM 颜色映射表（真实使用场景版）</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    :root {
+      --background: #FFFFFF;
+      --foreground: #111827;
+      --card: #FFFFFF;
+      --muted: #F3F4F6;
+      --muted-foreground: #6B7280;
+      --border: #E5E7EB;
+      --primary: #256FFF;
+    }
+    .readonly-verify { pointer-events: none !important; cursor: default !important; }
+    .ve-edit-only { display: none !important; }
     .col-default-light { background: #F5F6F8; color: #18181B; }
     .col-default-dark  { background: #202022; color: #F4F4F5; }
     .col-minus1-dark   {
@@ -519,8 +530,9 @@
       left: 0;
       right: 0;
       z-index: 80;
-      background: var(--background);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.045);
+      background: #FFFFFF !important;
+      border-bottom: 0.5px solid #E5E7EB;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
       transition: box-shadow 0.18s ease;
     }
     .fixed-top-shell.scrolled {
