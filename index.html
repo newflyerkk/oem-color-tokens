@@ -4351,11 +4351,14 @@
                 `;
               }
               return `
-                <div onclick="copyText('font-family: OPPO Sans 4.0; font-size: ${r.size}px; line-height: ${r.lh}px; font-weight: ${r.wNum};', this, event)" class="px-4 py-3 flex flex-wrap items-center gap-4 hover:bg-white cursor-pointer transition" title="点击复制 CSS 字体规范">
-                  <div class="w-[220px] shrink-0" style="font-size:${r.size}px; line-height:${r.lh}px; font-weight:${r.wNum}; font-family:'OPPO Sans','PingFang SC',sans-serif;">
-                    ${r.name}
+                <div onclick="copyText('font-family: OPPO Sans 4.0; font-size: ${r.size}px; line-height: ${r.lh}px; font-weight: ${r.wNum};', this, event)" class="px-4 py-3.5 flex flex-wrap items-center gap-5 hover:bg-white cursor-pointer transition" title="点击复制 CSS 字体规范">
+                  <div class="w-[280px] sm:w-[320px] shrink-0 min-w-0 overflow-hidden">
+                    <div class="truncate" style="font-size:${r.size}px; line-height:${r.lh}px; font-weight:${r.wNum}; font-family:'OPPO Sans','PingFang SC',sans-serif;">
+                      ${r.size >= 48 ? '12:30' : (r.name.startsWith('couiText') ? r.name.replace('couiText', '') : r.name)}
+                    </div>
+                    ${r.name.startsWith('couiText') ? `<div class="font-mono text-[10px] text-[var(--muted-foreground)] mt-0.5 truncate">${r.name}</div>` : ''}
                   </div>
-                  <div class="w-[145px] shrink-0 font-mono text-xs text-[#0066FF] font-medium">
+                  <div class="w-[155px] shrink-0 font-mono text-xs text-[#0066FF] font-medium">
                     ${r.size} / ${r.lh} · ${r.weight}
                   </div>
                   <div class="text-xs text-[var(--muted-foreground)] flex-1 min-w-[200px]">
