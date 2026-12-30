@@ -1057,6 +1057,9 @@
     }
 
   </style>
+<link rel="stylesheet" href="oppo.css">
+<script src="oppo-data.js"></script>
+<script src="oppo.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased px-5 md:px-6 pb-8 pt-0">
   <!-- Fixed Header + Tab Navigation Shell -->
@@ -1145,10 +1148,10 @@
         <button type="button" data-page="icons" onclick="switchPage('icons')" class="page-switch-btn">图标 Icon</button>
       </div>
       <div id="oppoPageSwitcher" class="page-switcher hidden-page" role="tablist" aria-label="OPPO OS17 设计规范页面切换">
-        <button type="button" data-oppo-page="color" onclick="switchOppoPage('color')" class="page-switch-btn active">颜色与质感 Color</button>
-        <button type="button" data-oppo-page="typography" onclick="switchOppoPage('typography')" class="page-switch-btn">文字 Typography</button>
-        <button type="button" data-oppo-page="icons" onclick="switchOppoPage('icons')" class="page-switch-btn">图标 Icon</button>
-        <button type="button" data-oppo-page="components" onclick="switchOppoPage('components')" class="page-switch-btn">组件库 Components</button>
+        <button class="page-switch-btn" data-oppo-page="tokens" onclick="switchOppoPage('tokens')">颜色 Color</button>
+        <button class="page-switch-btn" data-oppo-page="type" onclick="switchOppoPage('type')">文字 Typography</button>
+        <button class="page-switch-btn" data-oppo-page="material" onclick="switchOppoPage('material')">质感 Material</button>
+        <button class="page-switch-btn" data-oppo-page="system" onclick="switchOppoPage('color')">oppo系统</button>
       </div>
       <div id="colorToolbar" class="flex items-center gap-2 flex-wrap ml-auto">
         <input
@@ -1461,6 +1464,13 @@
       </div>
     </div>
 
+    <div id="oppoSpec" class="hidden-page"></div>
+    <div id="oppoArchive" class="hidden-page"><div class="page-switcher">
+        <button type="button" data-system-page="color" onclick="switchOppoPage('color')" class="page-switch-btn active">颜色与质感 Color</button>
+        <button type="button" data-system-page="typography" onclick="switchOppoPage('typography')" class="page-switch-btn">文字 Typography</button>
+        <button type="button" data-system-page="icons" onclick="switchOppoPage('icons')" class="page-switch-btn">图标 Icon</button>
+        <button type="button" data-system-page="components" onclick="switchOppoPage('components')" class="page-switch-btn">组件库 Components</button>
+    </div></div>
     <!-- ==================== OPPO OS17 PAGE 1: COLOR & MATERIAL ==================== -->
     <div id="oppo-page-color" class="page-view hidden-page space-y-8">
       <!-- 4 Mode Overview Cards -->
@@ -3575,7 +3585,7 @@
 
     // ==================== OPPO OS17 DESIGN SYSTEM MODULE ====================
     let activeBrand = 'honor';
-    let activeOppoPage = 'color';
+    let activeOppoPage = 'tokens';
     let activeOppoIconCat = 'all';
     let oppoIconDarkMode = false;
     let oppoCompMat = 'flat';
@@ -3584,6 +3594,9 @@
     let oppoSegIdx = 0;
 
     const OPPO_SUBTITLES = {
+      tokens:'公共控件 · 13 个语义色 · 浅色与深色对照',
+      type:'OPPO Sans 4.0 · 5 个字号、5 个行高、3 个字重 · 亮暗模式共用',
+      material:'公共控件与键盘 · 20 个质感变量 · 135 个填充与描边样式 · 172 个效果样式',
       color: 'ColorOS 17 · 无质感（浅色/深色）与有质感（浅色/深色毛玻璃）4 套模式 · 18 语义变量 · 4 套高光质感样式',
       typography: 'OPPO Sans 4.0 · COUI 17.0.8 官方 19 级字阶 + 输入法 14 角色（共 33 项 · 全整数行高 · 颜色解耦）',
       icons: '共 311 个纯矢量透明底图标（输入法原稿 145 项 + COUI 17.0.8 官方系统图标 166 项）· 点击复制或下载 SVG',
@@ -5074,6 +5087,7 @@
       const honorSw = document.getElementById('honorPageSwitcher');
       const oppoSw = document.getElementById('oppoPageSwitcher');
       if (honorSw) honorSw.classList.toggle('hidden-page', !isHonor);
+      if (isHonor) ['oppoSpec','oppoArchive'].forEach(id=>document.getElementById(id).classList.add('hidden-page'));
       if (oppoSw) oppoSw.classList.toggle('hidden-page', isHonor);
 
       if (isHonor) {
@@ -5100,10 +5114,16 @@
     }
 
     function switchOppoPage(page, updateHash = true) {
-      if (!['color', 'typography', 'icons', 'components'].includes(page)) page = 'color';
+      if (page === 'system') page='color';
+      if (!['color','typography','icons','components','tokens','type','material'].includes(page)) page='tokens';
+      const archived=['color','typography','icons','components'].includes(page);
+      document.getElementById('oppoArchive').classList.toggle('hidden-page',!archived);
+      document.getElementById('oppoSpec').classList.toggle('hidden-page',archived);
+      document.querySelectorAll('[data-system-page]').forEach(b=>b.classList.toggle('active',b.dataset.systemPage===page));
+      if(!archived) window.renderOppoSpec(page);
       activeOppoPage = page;
       document.querySelectorAll('.page-switch-btn[data-oppo-page]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.oppoPage === page);
+        btn.classList.toggle('active', btn.dataset.oppoPage === (archived?"system":page));
       });
       ['color', 'typography', 'icons', 'components'].forEach(p => {
         const el = document.getElementById('oppo-page-' + p);
@@ -5116,7 +5136,7 @@
       if (page === 'icons') renderOppoIcons();
       if (page === 'components') renderOppoComponents();
       if (updateHash && history.replaceState) {
-        history.replaceState(null, '', page === 'color' ? '#oppo' : '#oppo-' + page);
+        history.replaceState(null, '', page === 'tokens' ? '#oppo' : page==='color'?'#oppo-system':'#oppo-' + page);
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
       requestAnimationFrame(() => { syncFixedTopSpacer(); updateStickyThead(true); });
@@ -5125,7 +5145,7 @@
     function applyHashRoute(rawHash) {
       const h = (rawHash || '').replace('#', '').toLowerCase();
       if (h === 'oppo' || h.startsWith('oppo-')) {
-        const sub = h === 'oppo' ? 'color' : h.replace('oppo-', '');
+        const sub = h === 'oppo' ? 'tokens' : h.replace('oppo-', '');
         switchBrand('oppo', sub, false);
       } else if (h === 'honor' || h.startsWith('honor-')) {
         const sub = h === 'honor' ? 'color' : h.replace('honor-', '');

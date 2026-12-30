@@ -1,0 +1,35 @@
+#oppoPageSwitcher,#oppoArchive .page-switcher{max-width:100%;flex-wrap:wrap}
+#oppoArchive{margin:0 0 22px}
+#oppoSpec{font:14px/1.55 'OPPO Sans 4.0','OPPO Sans','PingFang SC',system-ui,sans-serif;--line:#e6e8ed;--soft:#f6f7fa;--quiet:#657084;color:#151c29}
+#oppoSpec :is(button,select,input){font:inherit;cursor:pointer}
+#oppoSpec :is(button,select,input):focus-visible{outline:2px solid #0066ff}
+#oppoSpec h2{font-size:19px;font-weight:600}
+#oppoSpec small{font-size:12px;color:var(--quiet);display:block}
+#oppoSpec .os-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#oppoSpec .os-head{justify-content:space-between;margin:24px 0 16px}
+#oppoSpec .os-action,#oppoSpec select,#oppoSpec input{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 14px;font-size:13px}
+#oppoSpec input{flex:1;min-width:160px;cursor:text}
+#oppoSpec .os-action:hover,#oppoSpec .os-action[aria-pressed=true]{color:#0066ff;border-color:#bcd6ff;background:#f2f7ff}
+#oppoSpec .os-pair,#oppoSpec .os-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#oppoSpec .os-scene{border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden}
+#oppoSpec .os-scene>strong{width:100%;font-size:12px;letter-spacing:1px}
+#oppoSpec .os-demo{width:min(100%,360px);border-radius:24px;padding:18px;text-align:center}
+#oppoSpec .os-btn{height:44px;border-radius:100px;display:grid;place-items:center;font-size:16px;margin-top:8px;font-weight:500}
+#oppoSpec .os-table,#oppoSpec article{border-radius:16px;border:1px solid var(--line);background:white;overflow:hidden}
+#oppoSpec .os-tr{display:grid;grid-template-columns:1.18fr 1fr 1fr;padding:12px 20px;align-items:center;gap:12px}
+#oppoSpec .os-tr+.os-tr{border-top:1px solid var(--line)}
+#oppoSpec .os-tr:first-child{background:var(--soft);font-size:12px;color:var(--quiet)}
+#oppoSpec .os-tr button{text-align:left;display:flex;gap:12px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+#oppoSpec .os-tr button:hover{color:#0066ff}
+#oppoSpec .os-swatch{width:36px;height:36px;border-radius:10px;display:block;border:1px solid #8883;flex:none}
+#oppoSpec .os-type{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+#oppoSpec article{padding:18px;min-width:0;overflow-wrap:anywhere}
+#oppoSpec summary{cursor:pointer;font-weight:500}
+#oppoSpec pre{white-space:pre-wrap;word-break:break-word;font:12px/1.6 monospace;background:var(--soft);padding:12px;border-radius:10px;max-height:350px;overflow:auto}
+#oppoSpec .os-preview{border-radius:12px;display:grid;place-items:center;height:106px;margin:12px 0;background:linear-gradient(125deg,#cfdbf5,#f7e5da 55%,#c5e5ee)}
+#oppoSpec .os-preview.dark{background:linear-gradient(125deg,#142642,#58445e,#122e44)}
+#oppoSpec .os-pill{width:62%;height:44px;border-radius:100px}
+#oppoSpec .os-tip{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#151c29;color:white;padding:10px 20px;border-radius:24px;z-index:9999}
+#oppoSpec .os-tip:empty{display:none}
+@media(max-width:720px){#oppoSpec .os-grid,#oppoSpec .os-pair{grid-template-columns:1fr}#oppoSpec .os-tr{font-size:12px;gap:6px;padding:12px 8px;grid-template-columns:1fr 1fr 1fr}#oppoSpec .os-tr button{gap:5px}#oppoPageSwitcher .page-switch-btn{padding:6px 8px}}
+#os-lib{scroll-margin-top: max(240px,32vh)}
